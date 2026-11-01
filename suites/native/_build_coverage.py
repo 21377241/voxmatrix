@@ -458,7 +458,17 @@ def main() -> None:
             "sbcsae",
             "Out of windowed_ondevice track (legacy 30-60 retired); not rebuilt.",
         ),
-        ("speech_translation", "covost2"): slot("speech_translation", "covost2", "native-speech-translation-covost2", prompt="qwen3-omni-s2tt-zh2en", evaluator="bleu", agg="bleu", status="ok", note="CoVoST2 zh→en. Dataset covered; en→zh stays registered."),
+        ("speech_translation", "covost2"): slot(
+            "speech_translation",
+            "covost2",
+            "native-speech-translation-covost2",
+            prompt="qwen3-omni-s2tt-zh2en",
+            evaluator="bleu",
+            agg="bleu",
+            status="ok",
+            note="CoVoST2 zh-CN→en (BLEU).",
+            subset_record_id="covost2__test__zh-CN_en_test__speech_translation__speech_translation__unknown__unknown__49817674b9",
+        ),
         ("speech_translation", "mmsu"): slot("speech_translation", "mmsu", "native-speech-translation-mmsu", prompt="mesh-external-qa", evaluator="qa-exist-match", agg="acc", status="diagnostic"),
         ("code_switch", "vocalbench_zh"): slot("code_switch", "vocalbench_zh", "native-code-switch-vocalbench-zh", prompt="mesh-external-qa", evaluator="qa-exist-match", agg="acc", status="diagnostic", note="knowledge short-QA (qa-exist-match). LLM-Judge (binary) as semantic auxiliary. No MER."),
         ("code_switch", "vocalbench_zh_open_ended"): slot(
@@ -710,11 +720,106 @@ def main() -> None:
             missing_map.append((cap, bench))
             continue
         item = dict(item)
-        item["subset_record_id"] = chosen["record_id"]
+        # Prefer loader-pinned subset ids (CoVoST has two directions under one bench).
+        item["subset_record_id"] = item.get("subset_record_id") or chosen["record_id"]
         capabilities.append(item)
 
     if missing_map:
         raise SystemExit(f"missing loader map for {missing_map}")
+
+    # CoVoST en→zh is a second annotated direction (same bench id in the
+    # subset manifest); expose it as its own runnable slot.
+    if not any(item.get("id") == "speech_translation__covost2_en_zh" for item in capabilities):
+        capabilities.append(
+            slot(
+                "speech_translation",
+                "covost2_en_zh",
+                "native-speech-translation-covost2-en-zh",
+                prompt="qwen3-omni-s2tt-en2zh",
+                evaluator="bleu-zh",
+                agg="bleu-zh",
+                status="ok",
+                note="CoVoST2 en→zh-CN (BLEU-zh). Edge s0/s1/s2 ready.",
+                subset_record_id=(
+                    "covost2__test__en_zh-CN_test__speech_translation__"
+                    "speech_translation__unknown__unknown__2964dd2bc4"
+                ),
+            )
+        )
+    if not any(item.get("id") == "speech_translation__must_c" for item in capabilities):
+        capabilities.append(
+            slot(
+                "speech_translation",
+                "must_c",
+                "native-speech-translation-must-c",
+                prompt="qwen3-omni-s2tt-en2zh",
+                evaluator="bleu-zh",
+                agg="bleu-zh",
+                status="ok",
+                note=(
+                    "MuST-C en→zh-CN S2TT (tst-COMMON + tst-HE segmented clips). "
+                    "Edge s0/s1/s2 ready."
+                ),
+                subset_record_id=(
+                    "must_c__test__en_zh_tst-COMMON+HE__speech_translation__"
+                    "speech_translation__unknown__unknown__78bec5c2ae"
+                ),
+            )
+        )
+    if not any(item.get("id") == "speech_translation__gigast" for item in capabilities):
+        capabilities.append(
+            slot(
+                "speech_translation",
+                "gigast",
+                "native-speech-translation-gigast",
+                prompt="qwen3-omni-s2tt-en2zh",
+                evaluator="bleu-zh",
+                agg="bleu-zh",
+                status="ok",
+                note=(
+                    "GigaST en→zh-CN S2TT (test_v3 professional human translation). "
+                    "Edge s0/s1/s2 ready."
+                ),
+                subset_record_id=(
+                    "gigast__test__en_zh_test_v3__speech_translation__"
+                    "speech_translation__unknown__unknown__f27187e93d"
+                ),
+            )
+        )
+    if not any(item.get("id") == "speech_translation__fleurs_en_zh" for item in capabilities):
+        capabilities.append(
+            slot(
+                "speech_translation",
+                "fleurs_en_zh",
+                "native-speech-translation-fleurs-en-zh",
+                prompt="qwen3-omni-s2tt-en2zh",
+                evaluator="bleu-zh",
+                agg="bleu-zh",
+                status="ok",
+                note="FLEURS en→zh-CN S2TT (official test, n-way parallel). Edge s0/s1/s2 ready.",
+                subset_record_id=(
+                    "fleurs_en_zh__test__en_zh_test__speech_translation__"
+                    "speech_translation__unknown__unknown__f97eb42360"
+                ),
+            )
+        )
+    if not any(item.get("id") == "speech_translation__fleurs_zh_en" for item in capabilities):
+        capabilities.append(
+            slot(
+                "speech_translation",
+                "fleurs_zh_en",
+                "native-speech-translation-fleurs-zh-en",
+                prompt="qwen3-omni-s2tt-zh2en",
+                evaluator="bleu",
+                agg="bleu",
+                status="ok",
+                note="FLEURS zh-CN→en S2TT (official test, n-way parallel). Edge s0/s1/s2 ready.",
+                subset_record_id=(
+                    "fleurs_zh_en__test__zh_en_test__speech_translation__"
+                    "speech_translation__unknown__unknown__4757ea92e1"
+                ),
+            )
+        )
 
     capabilities.extend(
         [

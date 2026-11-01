@@ -1,220 +1,938 @@
+# Full/Native slot map
+# full       -> s0_views     (audio s0 + text s0)
+# full_s1    -> s1_views     (audio 16k + text s0)
+# full_s2    -> s2_views     (audio s0 + text s2)
+# full_s1_s2 -> s1_s2_views  (audio 16k + text s2)  << merged
+# full_legacy -> original mesh_eval indexes (audit)
+# Select: EDGE_EVAL_AUDIO_TRACK=s0|s1  EDGE_EVAL_TEXT_TRACK=s0|s2
+# Backup: slot_map.before_edge_eval.yaml
 acoustic_scene__dcase2013_scenes:
-  full: mesh_eval/data/full/acoustic_scene/acoustic_scene_dcase2013_scenes.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s0_views/acoustic_scene/data.jsonl
+  full_legacy: mesh_eval/data/full/acoustic_scene/acoustic_scene_dcase2013_scenes.jsonl
   full_rows: 100
   native: mesh_eval/data/native/acoustic_scene_dcase2013_scenes.jsonl
+  edge_eval_dataset: acoustic_scene/dcase2013_scenes
+  full_s1: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s1_views/acoustic_scene/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s2_views/acoustic_scene/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s1_s2_views/acoustic_scene/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s3_qc_basic/acoustic_scene/data.jsonl
 acoustic_scene__mmsu:
-  full: mesh_eval/data/full/acoustic_scene/acoustic_scene_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/mmsu/s0_views/acoustic_scene/data.jsonl
+  full_legacy: mesh_eval/data/full/acoustic_scene/acoustic_scene_mmsu.jsonl
   full_rows: 110
   native: mesh_eval/data/native/acoustic_scene_mmsu.jsonl
+  edge_eval_dataset: acoustic_scene/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/mmsu/s1_views/acoustic_scene/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/mmsu/s2_views/acoustic_scene/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/mmsu/s1_s2_views/acoustic_scene/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/mmsu/s3_qc_basic/acoustic_scene/data.jsonl
 acoustic_scene__tut_sound_events_2017:
-  full: mesh_eval/data/full/acoustic_scene/acoustic_scene_tut_sound_events_2017.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_sound_events_2017/s0_views/acoustic_scene/data.jsonl
+  full_legacy: mesh_eval/data/full/acoustic_scene/acoustic_scene_tut_sound_events_2017.jsonl
   full_rows: 32
   native: mesh_eval/data/native/acoustic_scene_tut_sound_events_2017.jsonl
+  edge_eval_dataset: acoustic_scene/tut_sound_events_2017
+  full_s1: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_sound_events_2017/s1_views/acoustic_scene/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_sound_events_2017/s2_views/acoustic_scene/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_sound_events_2017/s1_s2_views/acoustic_scene/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_sound_events_2017/s3_qc_basic/acoustic_scene/data.jsonl
 acoustic_scene__tut_urban_acoustic_scenes_2018_mobile:
-  full: mesh_eval/data/full/acoustic_scene/acoustic_scene_tut_urban_acoustic_scenes_2018_mobile.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_urban_acoustic_scenes_2018_mobile/s0_views/acoustic_scene/data.jsonl
+  full_legacy: mesh_eval/data/full/acoustic_scene/acoustic_scene_tut_urban_acoustic_scenes_2018_mobile.jsonl
   full_rows: 2878
   native: mesh_eval/data/native/acoustic_scene_tut_urban_acoustic_scenes_2018_mobile.jsonl
+  edge_eval_dataset: acoustic_scene/tut_urban_acoustic_scenes_2018_mobile
+  full_s1: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_urban_acoustic_scenes_2018_mobile/s1_views/acoustic_scene/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_urban_acoustic_scenes_2018_mobile/s2_views/acoustic_scene/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_urban_acoustic_scenes_2018_mobile/s1_s2_views/acoustic_scene/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/tut_urban_acoustic_scenes_2018_mobile/s3_qc_basic/acoustic_scene/data.jsonl
 asr__aishell_1:
-  full: mesh_eval/data/full/asr/asr_aishell_1.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_aishell_1.jsonl
   full_rows: 7176
   native: mesh_eval/data/native/asr_aishell_1.jsonl
+  edge_eval_dataset: asr/aishell_1
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s1_s2_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s3_qc_basic/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/aishell_1/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 6539
 asr__aishell_5:
-  full: mesh_eval/data/full/asr/asr_aishell_5.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_aishell_5.jsonl
   full_rows: 20337
   native: mesh_eval/data/native/asr_aishell_5.jsonl
+  edge_eval_dataset: asr/aishell_5
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s1_s2_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s3_qc_basic/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 10846
 asr__common_voice:
-  full: mesh_eval/data/full/asr/asr_common_voice.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_common_voice.jsonl
   full_rows: 16378
   native: mesh_eval/data/native/asr_common_voice.jsonl
+  edge_eval_dataset: asr/common_voice
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s1_s2_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s3_qc_basic/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 15831
 asr__librispeech:
-  full: mesh_eval/data/full/asr/asr_librispeech.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_librispeech.jsonl
   full_rows: 2620
   native: mesh_eval/data/native/asr_librispeech.jsonl
+  edge_eval_dataset: asr/librispeech
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s1_s2_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s3_qc_basic/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 1231
 asr__magicdata_ramc:
-  full: mesh_eval/data/full/asr/asr_magicdata_ramc.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_magicdata_ramc.jsonl
   full_rows: 25370
   native: mesh_eval/data/native/asr_magicdata_ramc.jsonl
+  edge_eval_dataset: asr/magicdata_ramc
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s1_s2_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s3_qc_basic/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 14004
 asr__sbcsae:
-  full: mesh_eval/data/full/asr/asr_sbcsae.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_sbcsae.jsonl
   full_rows: 14157
   native: mesh_eval/data/native/asr_sbcsae.jsonl
+  edge_eval_dataset: asr/sbcsae
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s1_s2_views/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 7140
 asr__wenetspeech:
-  full: mesh_eval/data/full/asr/asr_wenetspeech_test_meeting.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s0_views/asr/data.jsonl
+  full_legacy: mesh_eval/data/full/asr/asr_wenetspeech_test_meeting.jsonl
   full_rows: 8370
   native: mesh_eval/data/native/asr_wenetspeech.jsonl
+  edge_eval_dataset: asr/wenetspeech
+  full_s1: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s1_views/asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s2_views/asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  - s2_s4keep
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s1_s2_views/asr/data.jsonl
+  full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s2_s4keep_views/asr/data.jsonl
+  s4_keep_rows: 7268
 audio_caption__audiocaps:
-  full: mesh_eval/data/full/audio_caption/audio_caption_audiocaps.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/audio_caption/audiocaps/s0_views/audio_caption/data.jsonl
+  full_legacy: mesh_eval/data/full/audio_caption/audio_caption_audiocaps.jsonl
   full_rows: 4411
   native: mesh_eval/data/native/audio_caption_audiocaps.jsonl
+  edge_eval_dataset: audio_caption/audiocaps
+  full_s1: /mnt/afs/eval_data/edge_eval_data/audio_caption/audiocaps/s1_views/audio_caption/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/audio_caption/audiocaps/s2_views/audio_caption/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/audio_caption/audiocaps/s1_s2_views/audio_caption/data.jsonl
 audio_caption__clotho:
-  full: mesh_eval/data/full/audio_caption/audio_caption_clotho.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/audio_caption/clotho/s0_views/audio_caption/data.jsonl
+  full_legacy: mesh_eval/data/full/audio_caption/audio_caption_clotho.jsonl
   full_rows: 1045
   native: mesh_eval/data/native/audio_caption_clotho.jsonl
+  edge_eval_dataset: audio_caption/clotho
+  full_s1: /mnt/afs/eval_data/edge_eval_data/audio_caption/clotho/s1_views/audio_caption/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/audio_caption/clotho/s2_views/audio_caption/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/audio_caption/clotho/s1_s2_views/audio_caption/data.jsonl
 code_switch__mmsu:
-  full: mesh_eval/data/full/code_switch/code_switch_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/code_switch/mmsu/s0_views/code_switch/data.jsonl
+  full_legacy: mesh_eval/data/full/code_switch/code_switch_mmsu.jsonl
   full_rows: 111
   native: mesh_eval/data/native/code_switch_mmsu.jsonl
+  edge_eval_dataset: code_switch/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/code_switch/mmsu/s1_views/code_switch/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/code_switch/mmsu/s2_views/code_switch/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/code_switch/mmsu/s1_s2_views/code_switch/data.jsonl
 code_switch__vocalbench_zh:
-  full: mesh_eval/data/full/code_switch/code_switch_vocalbench_zh.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/code_switch/vocalbench_zh/s0_views/code_switch/data.jsonl
+  full_legacy: mesh_eval/data/full/code_switch/code_switch_vocalbench_zh.jsonl
   full_rows: 362
   native: mesh_eval/data/native/code_switch_vocalbench_zh.jsonl
+  edge_eval_dataset: code_switch/vocalbench_zh
+  full_s1: /mnt/afs/eval_data/edge_eval_data/code_switch/vocalbench_zh/s1_views/code_switch/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/code_switch/vocalbench_zh/s2_views/code_switch/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/code_switch/vocalbench_zh/s1_s2_views/code_switch/data.jsonl
 diarization__aishell_4:
-  full: mesh_eval/data/full/diarization/diarization_aishell_4_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/diarization/aishell_4/s0_views/diarization/data.jsonl
+  full_legacy: mesh_eval/data/full/diarization/diarization_aishell_4_windowed.jsonl
   full_rows: 480
   native: mesh_eval/data/native/diarization_aishell_4_windowed.jsonl
+  edge_eval_dataset: diarization/aishell_4
+  full_s1: /mnt/afs/eval_data/edge_eval_data/diarization/aishell_4/s1_views/diarization/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/diarization/aishell_4/s2_views/diarization/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/diarization/aishell_4/s1_s2_views/diarization/data.jsonl
 diarization__alimeeting:
-  full: mesh_eval/data/full/diarization/diarization_alimeeting_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/diarization/alimeeting/s0_views/diarization/data.jsonl
+  full_legacy: mesh_eval/data/full/diarization/diarization_alimeeting_windowed.jsonl
   full_rows: 655
   native: mesh_eval/data/native/diarization_alimeeting_windowed.jsonl
+  edge_eval_dataset: diarization/alimeeting
+  full_s1: /mnt/afs/eval_data/edge_eval_data/diarization/alimeeting/s1_views/diarization/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/diarization/alimeeting/s2_views/diarization/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/diarization/alimeeting/s1_s2_views/diarization/data.jsonl
 diarization__ami:
-  full: mesh_eval/data/full/diarization/diarization_ami_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/diarization/ami/s0_views/diarization/data.jsonl
+  full_legacy: mesh_eval/data/full/diarization/diarization_ami_windowed.jsonl
   full_rows: 792
   native: mesh_eval/data/native/diarization_ami_windowed.jsonl
+  edge_eval_dataset: diarization/ami
+  full_s1: /mnt/afs/eval_data/edge_eval_data/diarization/ami/s1_views/diarization/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/diarization/ami/s2_views/diarization/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/diarization/ami/s1_s2_views/diarization/data.jsonl
 diarization__chime_6:
-  full: mesh_eval/data/full/diarization/diarization_chime_6_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/diarization/chime_6/s0_views/diarization/data.jsonl
+  full_legacy: mesh_eval/data/full/diarization/diarization_chime_6_windowed.jsonl
   full_rows: 93
   native: mesh_eval/data/native/diarization_chime_6_windowed.jsonl
+  edge_eval_dataset: diarization/chime_6
+  full_s1: /mnt/afs/eval_data/edge_eval_data/diarization/chime_6/s1_views/diarization/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/diarization/chime_6/s2_views/diarization/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/diarization/chime_6/s1_s2_views/diarization/data.jsonl
 instruction_following__vocalbench:
-  full: mesh_eval/data/full/instruction_following/instruction_following_vocalbench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench/s0_views/instruction_following/data.jsonl
+  full_legacy: mesh_eval/data/full/instruction_following/instruction_following_vocalbench.jsonl
   full_rows: 900
   native: mesh_eval/data/native/instruction_following_vocalbench.jsonl
+  edge_eval_dataset: instruction_following/vocalbench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench/s1_views/instruction_following/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench/s2_views/instruction_following/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench/s1_s2_views/instruction_following/data.jsonl
 instruction_following__vocalbench_zh:
-  full: mesh_eval/data/full/instruction_following/instruction_following_vocalbench_zh.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench_zh/s0_views/instruction_following/data.jsonl
+  full_legacy: mesh_eval/data/full/instruction_following/instruction_following_vocalbench_zh.jsonl
   full_rows: 1000
   native: mesh_eval/data/native/instruction_following_vocalbench_zh.jsonl
+  edge_eval_dataset: instruction_following/vocalbench_zh
+  full_s1: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench_zh/s1_views/instruction_following/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench_zh/s2_views/instruction_following/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/vocalbench_zh/s1_s2_views/instruction_following/data.jsonl
 instruction_following__voicebench:
-  full: mesh_eval/data/full/instruction_following/instruction_following_voicebench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/instruction_following/voicebench/s0_views/instruction_following/data.jsonl
+  full_legacy: mesh_eval/data/full/instruction_following/instruction_following_voicebench.jsonl
   full_rows: 345
   native: mesh_eval/data/native/instruction_following_voicebench.jsonl
+  edge_eval_dataset: instruction_following/voicebench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/instruction_following/voicebench/s1_views/instruction_following/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/voicebench/s2_views/instruction_following/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/instruction_following/voicebench/s1_s2_views/instruction_following/data.jsonl
 long_form_asr__aishell_4:
-  full: mesh_eval/data/full/long_form_asr/aishell_4_long_form_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/long_form_asr/aishell_4/s0_views/long_form_asr/data.jsonl
+  full_legacy: mesh_eval/data/full/long_form_asr/aishell_4_long_form_windowed.jsonl
   full_rows: 480
   native: mesh_eval/data/native/aishell_4_long_form_windowed.jsonl
+  edge_eval_dataset: long_form_asr/aishell_4
+  full_s1: /mnt/afs/eval_data/edge_eval_data/long_form_asr/aishell_4/s1_views/long_form_asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/aishell_4/s2_views/long_form_asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/aishell_4/s1_s2_views/long_form_asr/data.jsonl
 long_form_asr__alimeeting:
-  full: mesh_eval/data/full/long_form_asr/alimeeting_long_form_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/long_form_asr/alimeeting/s0_views/long_form_asr/data.jsonl
+  full_legacy: mesh_eval/data/full/long_form_asr/alimeeting_long_form_windowed.jsonl
   full_rows: 655
   native: mesh_eval/data/native/alimeeting_long_form_windowed.jsonl
+  edge_eval_dataset: long_form_asr/alimeeting
+  full_s1: /mnt/afs/eval_data/edge_eval_data/long_form_asr/alimeeting/s1_views/long_form_asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/alimeeting/s2_views/long_form_asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/alimeeting/s1_s2_views/long_form_asr/data.jsonl
 long_form_asr__ami:
-  full: mesh_eval/data/full/long_form_asr/ami_long_form_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/long_form_asr/ami/s0_views/long_form_asr/data.jsonl
+  full_legacy: mesh_eval/data/full/long_form_asr/ami_long_form_windowed.jsonl
   full_rows: 792
   native: mesh_eval/data/native/ami_long_form_windowed.jsonl
+  edge_eval_dataset: long_form_asr/ami
+  full_s1: /mnt/afs/eval_data/edge_eval_data/long_form_asr/ami/s1_views/long_form_asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/ami/s2_views/long_form_asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/ami/s1_s2_views/long_form_asr/data.jsonl
 long_form_asr__chime_6:
-  full: mesh_eval/data/full/long_form_asr/chime_6_long_form_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/long_form_asr/chime_6/s0_views/long_form_asr/data.jsonl
+  full_legacy: mesh_eval/data/full/long_form_asr/chime_6_long_form_windowed.jsonl
   full_rows: 93
   native: mesh_eval/data/native/chime_6_long_form_windowed.jsonl
+  edge_eval_dataset: long_form_asr/chime_6
+  full_s1: /mnt/afs/eval_data/edge_eval_data/long_form_asr/chime_6/s1_views/long_form_asr/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/chime_6/s2_views/long_form_asr/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/long_form_asr/chime_6/s1_s2_views/long_form_asr/data.jsonl
 multi_turn_dialogue__audioagentbench_suite:
-  full: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_audioagentbench_suite.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s0_views/multi_turn_dialogue/data.jsonl
+  full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_audioagentbench_suite.jsonl
   full_rows: 248
   native: mesh_eval/data/native/multi_turn_dialogue_audioagentbench_suite.jsonl
+  edge_eval_dataset: multi_turn_dialogue/audio_agent_bench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s1_views/multi_turn_dialogue/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s2_views/multi_turn_dialogue/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s1_s2_views/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__mtalk_bench:
-  full: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_mtalk_bench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s0_views/multi_turn_dialogue/data.jsonl
+  full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_mtalk_bench.jsonl
   full_rows: 270
   native: mesh_eval/data/native/multi_turn_dialogue_mtalk_bench.jsonl
+  edge_eval_dataset: multi_turn_dialogue/mtalk_bench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s1_views/multi_turn_dialogue/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s2_views/multi_turn_dialogue/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s1_s2_views/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__vocalbench:
-  full: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s0_views/multi_turn_dialogue/data.jsonl
+  full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench.jsonl
   full_rows: 400
   native: mesh_eval/data/native/multi_turn_dialogue_vocalbench.jsonl
+  edge_eval_dataset: multi_turn_dialogue/vocalbench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s1_views/multi_turn_dialogue/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s2_views/multi_turn_dialogue/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s1_s2_views/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__vocalbench_zh:
-  full: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench_zh.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s0_views/multi_turn_dialogue/data.jsonl
+  full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench_zh.jsonl
   full_rows: 400
   native: mesh_eval/data/native/multi_turn_dialogue_vocalbench_zh.jsonl
+  edge_eval_dataset: multi_turn_dialogue/vocalbench_zh
+  full_s1: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s1_views/multi_turn_dialogue/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s2_views/multi_turn_dialogue/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s1_s2_views/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__voicebench:
-  full: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_voicebench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s0_views/multi_turn_dialogue/data.jsonl
+  full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_voicebench.jsonl
   full_rows: 46
   native: mesh_eval/data/native/multi_turn_dialogue_voicebench.jsonl
+  edge_eval_dataset: multi_turn_dialogue/voicebench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s1_views/multi_turn_dialogue/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s2_views/multi_turn_dialogue/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s1_s2_views/multi_turn_dialogue/data.jsonl
 paralinguistic_recognition__mmsu:
-  full: mesh_eval/data/full/paralinguistic_recognition/paralinguistic_recognition_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/paralinguistic_recognition/mmsu/s0_views/paralinguistic_recognition/data.jsonl
+  full_legacy: mesh_eval/data/full/paralinguistic_recognition/paralinguistic_recognition_mmsu.jsonl
   full_rows: 1523
   native: mesh_eval/data/native/paralinguistic_recognition_mmsu.jsonl
+  edge_eval_dataset: paralinguistic_recognition/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/paralinguistic_recognition/mmsu/s1_views/paralinguistic_recognition/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/paralinguistic_recognition/mmsu/s2_views/paralinguistic_recognition/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/paralinguistic_recognition/mmsu/s1_s2_views/paralinguistic_recognition/data.jsonl
 qa__ear_wdyl:
-  full: mesh_eval/data/full/qa/qa_ear_wdyl.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/ear_wdyl/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_ear_wdyl.jsonl
   full_rows: 1000
   native: mesh_eval/data/native/qa_ear_wdyl.jsonl
+  edge_eval_dataset: qa/ear_wdyl
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/ear_wdyl/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/ear_wdyl/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/ear_wdyl/s1_s2_views/qa/data.jsonl
 qa__spoken_squad:
-  full: mesh_eval/data/full/qa/qa_spoken_squad.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/spoken_squad/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_spoken_squad.jsonl
   full_rows: 5351
   native: mesh_eval/data/native/qa_spoken_squad.jsonl
+  edge_eval_dataset: qa/spoken_squad
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/spoken_squad/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/spoken_squad/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/spoken_squad/s1_s2_views/qa/data.jsonl
 qa__uro_bench:
-  full: mesh_eval/data/full/qa/qa_uro_bench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/uro_bench/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_uro_bench.jsonl
   full_rows: 3126
   native: mesh_eval/data/native/qa_uro_bench.jsonl
+  edge_eval_dataset: qa/uro_bench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/uro_bench/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/uro_bench/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/uro_bench/s1_s2_views/qa/data.jsonl
 qa__vocalbench:
-  full: mesh_eval/data/full/qa/qa_vocalbench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_vocalbench.jsonl
   full_rows: 2000
   native: mesh_eval/data/native/qa_vocalbench.jsonl
+  edge_eval_dataset: qa/vocalbench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench/s1_s2_views/qa/data.jsonl
 qa__vocalbench_zh:
-  full: mesh_eval/data/full/qa/qa_vocalbench_zh.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench_zh/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_vocalbench_zh.jsonl
   full_rows: 1000
   native: mesh_eval/data/native/qa_vocalbench_zh.jsonl
+  edge_eval_dataset: qa/vocalbench_zh
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench_zh/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench_zh/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/vocalbench_zh/s1_s2_views/qa/data.jsonl
 qa__voicebench:
-  full: mesh_eval/data/full/qa/qa_voicebench.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/qa/voicebench/s0_views/qa/data.jsonl
+  full_legacy: mesh_eval/data/full/qa/qa_voicebench.jsonl
   full_rows: 455
   native: mesh_eval/data/native/qa_voicebench.jsonl
+  edge_eval_dataset: qa/voicebench
+  full_s1: /mnt/afs/eval_data/edge_eval_data/qa/voicebench/s1_views/qa/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/qa/voicebench/s2_views/qa/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/qa/voicebench/s1_s2_views/qa/data.jsonl
 sound_event__esc50:
-  full: mesh_eval/data/full/sound_event/sound_event_esc50.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/sound_event/esc50/s0_views/sound_event/data.jsonl
+  full_legacy: mesh_eval/data/full/sound_event/sound_event_esc50.jsonl
   full_rows: 400
   native: mesh_eval/data/native/sound_event_esc50.jsonl
+  edge_eval_dataset: sound_event/esc50
+  full_s1: /mnt/afs/eval_data/edge_eval_data/sound_event/esc50/s1_views/sound_event/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/esc50/s2_views/sound_event/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/esc50/s1_s2_views/sound_event/data.jsonl
 sound_event__mavd_traffic:
-  full: mesh_eval/data/full/sound_event/sound_event_mavd_traffic.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/sound_event/mavd_traffic/s0_views/event_slice_multilabel/data.jsonl
+  full_legacy: mesh_eval/data/full/sound_event/sound_event_mavd_traffic.jsonl
   full_rows: 1134
   native: mesh_eval/data/native/sound_event_mavd_traffic.jsonl
+  edge_eval_dataset: sound_event/mavd_traffic
+  full_s1: /mnt/afs/eval_data/edge_eval_data/sound_event/mavd_traffic/s1_views/event_slice_multilabel/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/mavd_traffic/s2_views/event_slice_multilabel/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/mavd_traffic/s1_s2_views/event_slice_multilabel/data.jsonl
 sound_event__mmsu:
-  full: mesh_eval/data/full/sound_event/sound_event_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/sound_event/mmsu/s0_views/sound_event/data.jsonl
+  full_legacy: mesh_eval/data/full/sound_event/sound_event_mmsu.jsonl
   full_rows: 117
   native: mesh_eval/data/native/sound_event_mmsu.jsonl
+  edge_eval_dataset: sound_event/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/sound_event/mmsu/s1_views/sound_event/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/mmsu/s2_views/sound_event/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/mmsu/s1_s2_views/sound_event/data.jsonl
 sound_event__sonyc_ust_v23:
-  full: mesh_eval/data/full/sound_event/sound_event_sonyc_ust_v23.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/sound_event/sonyc_ust_v23/s0_views/multilabel_f1/data.jsonl
+  full_legacy: mesh_eval/data/full/sound_event/sound_event_sonyc_ust_v23.jsonl
   full_rows: 614
   native: mesh_eval/data/native/sound_event_sonyc_ust_v23.jsonl
+  edge_eval_dataset: sound_event/sonyc_ust_v23
+  full_s1: /mnt/afs/eval_data/edge_eval_data/sound_event/sonyc_ust_v23/s1_views/multilabel_f1/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/sonyc_ust_v23/s2_views/multilabel_f1/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/sonyc_ust_v23/s1_s2_views/multilabel_f1/data.jsonl
 sound_event__tut_sound_events_2017:
-  full: mesh_eval/data/full/sound_event/sound_event_tut_sound_events_2017.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/sound_event/tut_sound_events_2017/s0_views/evaluation_slice_closed_set/data.jsonl
+  full_legacy: mesh_eval/data/full/sound_event/sound_event_tut_sound_events_2017.jsonl
   full_rows: 247
   native: mesh_eval/data/native/sound_event_tut_sound_events_2017.jsonl
+  edge_eval_dataset: sound_event/tut_sound_events_2017
+  full_s1: /mnt/afs/eval_data/edge_eval_data/sound_event/tut_sound_events_2017/s1_views/evaluation_slice_closed_set/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/tut_sound_events_2017/s2_views/evaluation_slice_closed_set/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/sound_event/tut_sound_events_2017/s1_s2_views/evaluation_slice_closed_set/data.jsonl
 speaker_attribution__aishell_4:
-  full: mesh_eval/data/full/speaker_attribution/speaker_attribution_aishell_4_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/aishell_4/s0_views/speaker_attribution/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_attribution/speaker_attribution_aishell_4_windowed.jsonl
   full_rows: 480
   native: mesh_eval/data/native/speaker_attribution_aishell_4_windowed.jsonl
+  edge_eval_dataset: speaker_attribution/aishell_4
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/aishell_4/s1_views/speaker_attribution/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/aishell_4/s2_views/speaker_attribution/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/aishell_4/s1_s2_views/speaker_attribution/data.jsonl
 speaker_attribution__alimeeting:
-  full: mesh_eval/data/full/speaker_attribution/speaker_attribution_alimeeting_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/alimeeting/s0_views/speaker_attribution/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_attribution/speaker_attribution_alimeeting_windowed.jsonl
   full_rows: 655
   native: mesh_eval/data/native/speaker_attribution_alimeeting_windowed.jsonl
+  edge_eval_dataset: speaker_attribution/alimeeting
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/alimeeting/s1_views/speaker_attribution/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/alimeeting/s2_views/speaker_attribution/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/alimeeting/s1_s2_views/speaker_attribution/data.jsonl
 speaker_attribution__ami:
-  full: mesh_eval/data/full/speaker_attribution/speaker_attribution_ami_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/ami/s0_views/speaker_attribution/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_attribution/speaker_attribution_ami_windowed.jsonl
   full_rows: 792
   native: mesh_eval/data/native/speaker_attribution_ami_windowed.jsonl
+  edge_eval_dataset: speaker_attribution/ami
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/ami/s1_views/speaker_attribution/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/ami/s2_views/speaker_attribution/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/ami/s1_s2_views/speaker_attribution/data.jsonl
 speaker_attribution__chime_6:
-  full: mesh_eval/data/full/speaker_attribution/speaker_attribution_chime_6_windowed.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/chime_6/s0_views/speaker_attribution/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_attribution/speaker_attribution_chime_6_windowed.jsonl
   full_rows: 93
   native: mesh_eval/data/native/speaker_attribution_chime_6_windowed.jsonl
+  edge_eval_dataset: speaker_attribution/chime_6
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/chime_6/s1_views/speaker_attribution/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/chime_6/s2_views/speaker_attribution/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_attribution/chime_6/s1_s2_views/speaker_attribution/data.jsonl
 speaker_count__mmsu:
-  full: mesh_eval/data/full/speaker_count/speaker_count_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_count/mmsu/s0_views/speaker_count/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_count/speaker_count_mmsu.jsonl
   full_rows: 120
   native: mesh_eval/data/native/speaker_count_mmsu.jsonl
+  edge_eval_dataset: speaker_count/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_count/mmsu/s1_views/speaker_count/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_count/mmsu/s2_views/speaker_count/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_count/mmsu/s1_s2_views/speaker_count/data.jsonl
 speaker_verification__voxceleb1:
-  full: mesh_eval/data/full/speaker_verification/speaker_verification_voxceleb1.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speaker_verification/voxceleb1/s0_views/speaker_verification/data.jsonl
+  full_legacy: mesh_eval/data/full/speaker_verification/speaker_verification_voxceleb1.jsonl
   full_rows: 37720
   native: mesh_eval/data/native/speaker_verification_voxceleb1.jsonl
+  edge_eval_dataset: speaker_verification/voxceleb1
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speaker_verification/voxceleb1/s1_views/speaker_verification/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speaker_verification/voxceleb1/s2_views/speaker_verification/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speaker_verification/voxceleb1/s1_s2_views/speaker_verification/data.jsonl
 speech_generation__libritts:
-  full: mesh_eval/data/full/speech_generation/speech_generation_libritts.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speech_generation/libritts/s0_views/speech_generation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_generation/speech_generation_libritts.jsonl
   full_rows: 4837
   native: mesh_eval/data/native/speech_generation_libritts.jsonl
+  edge_eval_dataset: speech_generation/libritts
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_generation/libritts/s1_views/speech_generation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_generation/libritts/s2_views/speech_generation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_generation/libritts/s1_s2_views/speech_generation/data.jsonl
 speech_translation__covost2:
-  full: mesh_eval/data/full/speech_translation/speech_translation_covost2_zh_en.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_covost2_zh_en.jsonl
   full_rows: 2570
   native: mesh_eval/data/native/speech_translation_covost2.jsonl
+  edge_eval_dataset: speech_translation/covost2
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s1_s2_views/speech_translation/data.jsonl
+speech_translation__covost2_en_zh:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_covost2_en_zh.jsonl
+  full_rows: 7142
+  native: mesh_eval/data/native/speech_translation_covost2_en_zh.jsonl
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s1_s2_views/speech_translation/data.jsonl
+  edge_eval_dataset: speech_translation/covost2_en_zh
+speech_translation__must_c:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_must_c.jsonl
+  full_rows: 3386
+  native: mesh_eval/data/native/speech_translation_must_c.jsonl
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s1_s2_views/speech_translation/data.jsonl
+  edge_eval_dataset: speech_translation/must_c
 speech_translation__mmsu:
-  full: mesh_eval/data/full/speech_translation/speech_translation_mmsu.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_mmsu.jsonl
   full_rows: 119
   native: mesh_eval/data/native/speech_translation_mmsu.jsonl
+  edge_eval_dataset: speech_translation/mmsu
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s1_s2_views/speech_translation/data.jsonl
 spoken_slu__fluent_speech_commands:
-  full: mesh_eval/data/full/spoken_slu/spoken_slu_fluent_speech_commands.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/spoken_slu/fluent_speech_commands/s0_views/spoken_slu/data.jsonl
+  full_legacy: mesh_eval/data/full/spoken_slu/spoken_slu_fluent_speech_commands.jsonl
   full_rows: 3793
   native: mesh_eval/data/native/spoken_slu_fluent_speech_commands.jsonl
+  edge_eval_dataset: spoken_slu/fluent_speech_commands
+  full_s1: /mnt/afs/eval_data/edge_eval_data/spoken_slu/fluent_speech_commands/s1_views/spoken_slu/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/spoken_slu/fluent_speech_commands/s2_views/spoken_slu/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/spoken_slu/fluent_speech_commands/s1_s2_views/spoken_slu/data.jsonl
 spoken_slu__slurp:
-  full: mesh_eval/data/full/spoken_slu/spoken_slu_slurp.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/spoken_slu/slurp/s0_views/spoken_slu/data.jsonl
+  full_legacy: mesh_eval/data/full/spoken_slu/spoken_slu_slurp.jsonl
   full_rows: 2974
   native: mesh_eval/data/native/spoken_slu_slurp.jsonl
+  edge_eval_dataset: spoken_slu/slurp
+  full_s1: /mnt/afs/eval_data/edge_eval_data/spoken_slu/slurp/s1_views/spoken_slu/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/spoken_slu/slurp/s2_views/spoken_slu/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/spoken_slu/slurp/s1_s2_views/spoken_slu/data.jsonl
 target_speaker__aishell_5:
-  full: mesh_eval/data/full/target_speaker/target_speaker_aishell_5.jsonl
+  full: /mnt/afs/eval_data/edge_eval_data/target_speaker/aishell_5/s0_views/enrollment_command_pair/data.jsonl
+  full_legacy: mesh_eval/data/full/target_speaker/target_speaker_aishell_5.jsonl
   full_rows: 1030
   native: mesh_eval/data/native/target_speaker_aishell_5.jsonl
+  edge_eval_dataset: target_speaker/aishell_5
+  full_s1: /mnt/afs/eval_data/edge_eval_data/target_speaker/aishell_5/s1_views/enrollment_command_pair/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/target_speaker/aishell_5/s2_views/enrollment_command_pair/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/target_speaker/aishell_5/s1_s2_views/enrollment_command_pair/data.jsonl
+speech_translation__gigast:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_gigast.jsonl
+  full_rows: 19888
+  native: mesh_eval/data/native/speech_translation_gigast.jsonl
+  edge_eval_dataset: speech_translation/gigast
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s1_s2_views/speech_translation/data.jsonl
+speech_translation__fleurs_en_zh:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_fleurs_en_zh.jsonl
+  full_rows: 646
+  native: mesh_eval/data/native/speech_translation_fleurs_en_zh.jsonl
+  edge_eval_dataset: speech_translation/fleurs_en_zh
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s1_s2_views/speech_translation/data.jsonl
+speech_translation__fleurs_zh_en:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_fleurs_zh_en.jsonl
+  full_rows: 945
+  native: mesh_eval/data/native/speech_translation_fleurs_zh_en.jsonl
+  edge_eval_dataset: speech_translation/fleurs_zh_en
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s1_views/speech_translation/data.jsonl
+  audio_tracks:
+  - s0
+  - s1
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s2_views/speech_translation/data.jsonl
+  text_tracks:
+  - s0
+  - s2
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s1_s2_views/speech_translation/data.jsonl

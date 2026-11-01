@@ -475,6 +475,38 @@ native-speech-translation-covost2-en-zh:
     ref_col: text
     protocol: speech_translation
     benchmark_id: native-speech-translation-covost2-en-zh
+native-speech-translation-must-c:
+  class: mesh_eval.dataset.native.NativeClipDataset
+  args:
+    f_name: mesh_eval/data/native/speech_translation_must_c.jsonl
+    default_task: native-speech-translation-must-c
+    ref_col: text
+    protocol: speech_translation
+    benchmark_id: native-speech-translation-must-c
+native-speech-translation-gigast:
+  class: mesh_eval.dataset.native.NativeClipDataset
+  args:
+    f_name: mesh_eval/data/native/speech_translation_gigast.jsonl
+    default_task: native-speech-translation-gigast
+    ref_col: text
+    protocol: speech_translation
+    benchmark_id: native-speech-translation-gigast
+native-speech-translation-fleurs-en-zh:
+  class: mesh_eval.dataset.native.NativeClipDataset
+  args:
+    f_name: mesh_eval/data/native/speech_translation_fleurs_en_zh.jsonl
+    default_task: native-speech-translation-fleurs-en-zh
+    ref_col: text
+    protocol: speech_translation
+    benchmark_id: native-speech-translation-fleurs-en-zh
+native-speech-translation-fleurs-zh-en:
+  class: mesh_eval.dataset.native.NativeClipDataset
+  args:
+    f_name: mesh_eval/data/native/speech_translation_fleurs_zh_en.jsonl
+    default_task: native-speech-translation-fleurs-zh-en
+    ref_col: text
+    protocol: speech_translation
+    benchmark_id: native-speech-translation-fleurs-zh-en
 native-speech-translation-mmsu-qa:
   class: mesh_eval.dataset.native.NativeClipDataset
   args:

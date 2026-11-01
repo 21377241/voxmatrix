@@ -36,6 +36,11 @@ SLOT_MAP = FULL / "slot_map.yaml"
 FULL_OVERRIDES = {
     "asr__wenetspeech": "asr/asr_wenetspeech_test_meeting.jsonl",
     "speech_translation__covost2": "speech_translation/speech_translation_covost2_zh_en.jsonl",
+    "speech_translation__covost2_en_zh": "speech_translation/speech_translation_covost2_en_zh.jsonl",
+    "speech_translation__must_c": "speech_translation/speech_translation_must_c.jsonl",
+    "speech_translation__gigast": "speech_translation/speech_translation_gigast.jsonl",
+    "speech_translation__fleurs_en_zh": "speech_translation/speech_translation_fleurs_en_zh.jsonl",
+    "speech_translation__fleurs_zh_en": "speech_translation/speech_translation_fleurs_zh_en.jsonl",
 }
 ID_PREFIXES = {"asr__aishell_5": "aishell5_"}
 NATIVE_ONLY_PATH_MARKERS = ("utt_clips",)

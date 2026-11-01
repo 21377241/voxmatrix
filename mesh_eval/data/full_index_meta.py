@@ -226,17 +226,25 @@ def audit_row(row: Mapping[str, Any]) -> list[str]:
     return errors
 
 
+def _resolve_slot_path(rel_or_abs: str) -> Path:
+    raw = Path(rel_or_abs).expanduser()
+    return raw if raw.is_absolute() else (REPO_ROOT / raw)
+
+
 def audit_slot_map(slot_map_path: Path = SLOT_MAP_PATH) -> list[str]:
     slot_map = yaml.safe_load(Path(slot_map_path).read_text(encoding="utf-8")) or {}
     problems: list[str] = []
     for slot_id, entry in sorted(slot_map.items()):
-        for kind in ("full", "native"):
+        for kind in ("full", "full_s1", "full_s2", "full_s1_s2", "full_legacy", "native"):
             rel = entry.get(kind)
             if not rel:
                 continue
-            path = REPO_ROOT / rel
+            path = _resolve_slot_path(str(rel))
             if not path.is_file():
                 problems.append(f"{slot_id} {kind}: missing {rel}")
+                continue
+            if kind == "full_legacy":
+                # Legacy kept for audit only; schema may predate required fields.
                 continue
             row = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
             for err in audit_row(row):

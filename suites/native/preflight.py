@@ -52,6 +52,88 @@ RUNTIME_REGISTRY = OUTPUT / "registry" / "eval_task"
 FULL_MODE = str(os.environ.get("NATIVE_DATA") or "native").strip().lower() == "full"
 SLOT_MAP = ROOT / "mesh_eval" / "data" / "full" / "slot_map.yaml"
 FULL_DATASET_SUFFIX = "--full"
+# edge_eval tracks: audio s0|s1 ; text s0|s2 (optional normalized gold)
+# S4_FILTER=keep: ASR uses s2 text after LLM KEEP filter (full_s2_s4keep)
+AUDIO_TRACK = str(
+    os.environ.get("EDGE_EVAL_AUDIO_TRACK")
+    or os.environ.get("NATIVE_AUDIO_TRACK")
+    or "s0"
+).strip().lower()
+TEXT_TRACK = str(
+    os.environ.get("EDGE_EVAL_TEXT_TRACK")
+    or os.environ.get("NATIVE_TEXT_TRACK")
+    or "s0"
+).strip().lower()
+S4_FILTER = str(
+    os.environ.get("EDGE_EVAL_S4_FILTER")
+    or os.environ.get("NATIVE_S4_FILTER")
+    or ""
+).strip().lower()
+if AUDIO_TRACK not in {"s0", "s1"}:
+    raise ValueError(
+        f"EDGE_EVAL_AUDIO_TRACK/NATIVE_AUDIO_TRACK must be s0 or s1, got {AUDIO_TRACK!r}"
+    )
+if TEXT_TRACK not in {"s0", "s2"}:
+    raise ValueError(
+        f"EDGE_EVAL_TEXT_TRACK/NATIVE_TEXT_TRACK must be s0 or s2, got {TEXT_TRACK!r}"
+    )
+if S4_FILTER not in {"", "keep"}:
+    raise ValueError(
+        f"EDGE_EVAL_S4_FILTER/NATIVE_S4_FILTER must be empty or keep, got {S4_FILTER!r}"
+    )
+if S4_FILTER == "keep" and TEXT_TRACK != "s2":
+    raise ValueError("EDGE_EVAL_S4_FILTER=keep requires EDGE_EVAL_TEXT_TRACK=s2")
+# s2 = post-text-norm views; s3 = basic QC filtered view (s3_qc_basic)
+QC_STAGE = str(
+    os.environ.get("EDGE_EVAL_QC_STAGE")
+    or os.environ.get("NATIVE_QC_STAGE")
+    or "s2"
+).strip().lower()
+if QC_STAGE not in {"s2", "s3"}:
+    raise ValueError(
+        f"EDGE_EVAL_QC_STAGE/NATIVE_QC_STAGE must be s2 or s3, got {QC_STAGE!r}"
+    )
+
+
+def _slot_map_index_key(
+    audio_track: str = AUDIO_TRACK,
+    text_track: str = TEXT_TRACK,
+    qc_stage: str = QC_STAGE,
+    s4_filter: str = S4_FILTER,
+    *,
+    prefer_s4keep: bool = False,
+) -> str:
+    """Which slot_map field the Full index uses for this track combo."""
+    if qc_stage == "s3":
+        return "full_s3"
+    if prefer_s4keep and s4_filter == "keep" and text_track == "s2":
+        return "full_s2_s4keep"
+    if text_track == "s2" and audio_track == "s1":
+        return "full_s1_s2"
+    if text_track == "s2":
+        return "full_s2"
+    if audio_track == "s1":
+        return "full_s1"
+    return "full"
+
+
+def _edge_eval_meta() -> dict:
+    """Mandatory track tags for preflight / suite / score reports."""
+    return {
+        "audio_track": AUDIO_TRACK,
+        "text_track": TEXT_TRACK,
+        "qc_stage": QC_STAGE,
+        "s4_filter": S4_FILTER or None,
+        "slot_map_index_key": _slot_map_index_key(),
+        "native_data": "full" if FULL_MODE else "native",
+        "env": {
+            "EDGE_EVAL_AUDIO_TRACK": AUDIO_TRACK,
+            "EDGE_EVAL_TEXT_TRACK": TEXT_TRACK,
+            "EDGE_EVAL_QC_STAGE": QC_STAGE,
+            "EDGE_EVAL_S4_FILTER": S4_FILTER,
+        },
+    }
+
 
 # Catalog capability may be renamed while annotation still uses the historical
 # capability id (spoken_slu ← instruction_following for FSC/SLURP).
@@ -102,8 +184,11 @@ def _load_slot_map() -> dict:
     return yaml.safe_load(SLOT_MAP.read_text(encoding="utf-8")) or {}
 
 
-def _write_full_datasets(catalog: dict) -> dict[str, str]:
-    """Register ``<dataset>--full`` copies whose f_name is the slot's Full index."""
+def _write_full_datasets(catalog: dict) -> tuple[dict[str, str], set[str]]:
+    """Register ``<dataset>--full`` copies whose f_name is the slot's Full index.
+
+    Returns ``(rename_map, asr_slots_skipped_without_s4keep)``.
+    """
     slot_map = _load_slot_map()
     specs: dict = {}
     for path in sorted((ROOT / "mesh_eval" / "registry" / "dataset").glob("*.yaml")):
@@ -111,6 +196,7 @@ def _write_full_datasets(catalog: dict) -> dict[str, str]:
     renamed: dict[str, str] = {}
     full_registry: dict = {}
     missing: list[str] = []
+    skipped_s4: set[str] = set()
     for item in catalog["capabilities"]:
         if item.get("status") not in ("ok", "diagnostic") or item.get("suite") == "none":
             continue
@@ -134,17 +220,64 @@ def _write_full_datasets(catalog: dict) -> dict[str, str]:
             raise ValueError(
                 f"{slot_id}: Full Index requires NativeClipDataset, got {class_name}"
             )
-        args["f_name"] = entry["full"]
+        # Prefer QC stage s3 filtered view when requested.
+        capability = str(item.get("capability") or "")
+        if QC_STAGE == "s3":
+            if not entry.get("full_s3"):
+                raise ValueError(
+                    f"{slot_id}: QC_STAGE=s3 but slot_map missing full_s3"
+                )
+            full_path = entry["full_s3"]
+        elif (
+            S4_FILTER == "keep"
+            and TEXT_TRACK == "s2"
+            and capability == "asr"
+            and entry.get("full_s2_s4keep")
+        ):
+            full_path = entry["full_s2_s4keep"]
+        elif S4_FILTER == "keep" and TEXT_TRACK == "s2" and capability == "asr":
+            # ASR without LLM KEEP view cannot be scored under s4 filter.
+            skipped_s4.add(slot_id)
+            continue
+        elif TEXT_TRACK == "s2" and AUDIO_TRACK == "s1":
+            if entry.get("full_s1_s2"):
+                full_path = entry["full_s1_s2"]
+            else:
+                raise ValueError(
+                    f"{slot_id}: AUDIO_TRACK=s1 + TEXT_TRACK=s2 needs full_s1_s2 "
+                    "(s2_views currently keep s0 audio; use one axis at a time)"
+                )
+        elif TEXT_TRACK == "s2":
+            if not entry.get("full_s2"):
+                raise ValueError(
+                    f"{slot_id}: TEXT_TRACK=s2 but slot_map missing full_s2"
+                )
+            full_path = entry["full_s2"]
+        elif AUDIO_TRACK == "s1":
+            if not entry.get("full_s1"):
+                raise ValueError(
+                    f"{slot_id}: AUDIO_TRACK=s1 but slot_map missing full_s1"
+                )
+            full_path = entry["full_s1"]
+        else:
+            full_path = entry["full"]
+        args["f_name"] = full_path
         name = f"{item['dataset']}{FULL_DATASET_SUFFIX}"
         full_registry[name] = {"class": spec["class"], "args": args}
         renamed[item["dataset"]] = name
+    if skipped_s4:
+        print(
+            "[preflight] skip ASR slots without s4 KEEP view: "
+            + ", ".join(sorted(skipped_s4)),
+            flush=True,
+        )
     if missing:
         raise ValueError(
             "NATIVE_DATA=full requires every runnable catalog slot in "
             f"slot_map.yaml; missing: {', '.join(sorted(missing))}"
         )
     _dump_yaml(OUTPUT / "registry" / "dataset" / "native_full.yaml", full_registry)
-    return renamed
+    return renamed, skipped_s4
 
 
 def _write_concurrent_model(model_name: str, concurrency: int) -> str:
@@ -222,6 +355,8 @@ def _make_suite(
         "model": model_name,
         "output_root": str(output_root),
         "registry_paths": registry_paths,
+        # Forced onto suite-overall / session via audio_evals.session.run_suite.
+        "edge_eval": _edge_eval_meta(),
         "subset_manifest": {
             "path": str(default_subset_manifest_path()),
             "exclude_capabilities": ["meeting_summary", "todo_extraction"],
@@ -249,10 +384,11 @@ def main() -> int:
     catalog = _load_catalog()
     limit = int(os.environ.get("NATIVE_LIMIT") or os.environ.get("W1_LIMIT") or catalog.get("limit") or 10)
     full_datasets: dict[str, str] = {}
+    skipped_s4_slots: set[str] = set()
     if FULL_MODE:
         # NATIVE_FULL_LIMIT is only for timing probes; 0 = every row.
         limit = int(os.environ.get("NATIVE_FULL_LIMIT") or 0)
-        full_datasets = _write_full_datasets(catalog)
+        full_datasets, skipped_s4_slots = _write_full_datasets(catalog)
     # Comma-separated capability ids, e.g. long_form_asr. Empty = all catalog slots.
     capability_filter = {
         part.strip()
@@ -276,6 +412,7 @@ def main() -> int:
         default_model = _write_concurrent_model(default_model, concurrency)
     baseline = load_annotation_baseline()
     errors: list[str] = []
+    edge_eval = _edge_eval_meta()
     report = {
         "catalog": str(HERE / "catalog.yaml"),
         "data_mode": "full" if FULL_MODE else "native",
@@ -290,6 +427,10 @@ def main() -> int:
         "full_eval_root": os.environ.get("VOXMATRIX_FULL_EVAL_ROOT"),
         "model_path": str(MODEL_PATH),
         "model_env": str(MODEL_ENV),
+        "audio_track": edge_eval["audio_track"],
+        "text_track": edge_eval["text_track"],
+        "qc_stage": edge_eval["qc_stage"],
+        "edge_eval": edge_eval,
         "capabilities": {},
         "runnable_main": [],
         "runnable_tts": [],
@@ -357,6 +498,19 @@ def main() -> int:
             report["blocked"].append(slot_id)
             report["capabilities"][slot_id] = entry
             continue
+        if slot_id in skipped_s4_slots:
+            entry.update(
+                {
+                    "runtime_status": "blocked",
+                    "reason": (
+                        "EDGE_EVAL_S4_FILTER=keep requires full_s2_s4keep "
+                        "(LLM KEEP view not built yet)"
+                    ),
+                }
+            )
+            report["blocked"].append(slot_id)
+            report["capabilities"][slot_id] = entry
+            continue
         if not coverage:
             entry.update(
                 {
@@ -401,7 +555,19 @@ def main() -> int:
         if map_entry is not None:
             class_name = type(dataset).__name__
             f_name = str(getattr(dataset, "f_name", "") or "")
-            expect = map_entry["full"] if FULL_MODE else map_entry["native"]
+            if FULL_MODE:
+                prefer_s4 = (
+                    S4_FILTER == "keep"
+                    and TEXT_TRACK == "s2"
+                    and str(item.get("capability") or "") == "asr"
+                    and bool(map_entry.get("full_s2_s4keep"))
+                )
+                index_key = _slot_map_index_key(prefer_s4keep=prefer_s4)
+                expect = map_entry.get(index_key) or map_entry.get("full")
+                expect_label = index_key
+            else:
+                expect = map_entry["native"]
+                expect_label = "native"
             expect_path = (
                 Path(expect)
                 if Path(expect).is_absolute()
@@ -414,7 +580,7 @@ def main() -> int:
             elif Path(f_name).resolve() != expect_path:
                 errors.append(
                     f"{slot_id}: dataset f_name {f_name} != slot_map "
-                    f"{'full' if FULL_MODE else 'native'} {expect}"
+                    f"{expect_label} {expect}"
                 )
 
         for kind, key in (
@@ -532,6 +698,11 @@ def main() -> int:
     report["blocked_count"] = len(report["blocked"])
     out_path = OUTPUT / "preflight.json"
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    tracks_path = OUTPUT / "edge_eval_tracks.json"
+    tracks_path.write_text(
+        json.dumps(edge_eval, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     summary = {
         "ok": report["ok"],
         "runnable_count": report["runnable_count"],
@@ -540,8 +711,13 @@ def main() -> int:
         "runnable_tts": report["runnable_tts"],
         "blocked": report["blocked"],
         "errors": errors,
+        "audio_track": edge_eval["audio_track"],
+        "text_track": edge_eval["text_track"],
+        "qc_stage": edge_eval["qc_stage"],
+        "edge_eval": edge_eval,
         "output_dir": str(OUTPUT),
         "preflight": str(out_path),
+        "edge_eval_tracks": str(tracks_path),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if fatal or audio_errors:

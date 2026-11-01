@@ -749,8 +749,63 @@ capabilities:
   prompt: qwen3-omni-s2tt-zh2en
   evaluator: bleu
   agg: bleu
-  note: CoVoST2 zh→en. Dataset covered; en→zh stays registered.
+  note: CoVoST2 zh-CN→en (BLEU).
+  subset_record_id: covost2__test__zh-CN_en_test__speech_translation__speech_translation__unknown__unknown__49817674b9
+- id: speech_translation__covost2_en_zh
+  capability: speech_translation
+  benchmark: covost2_en_zh
+  status: ok
+  suite: main
+  dataset: native-speech-translation-covost2-en-zh
+  prompt: qwen3-omni-s2tt-en2zh
+  evaluator: bleu-zh
+  agg: bleu-zh
+  note: CoVoST2 en→zh-CN (BLEU-zh). Edge s0/s1/s2 ready.
   subset_record_id: covost2__test__en_zh-CN_test__speech_translation__speech_translation__unknown__unknown__2964dd2bc4
+- id: speech_translation__must_c
+  capability: speech_translation
+  benchmark: must_c
+  status: ok
+  suite: main
+  dataset: native-speech-translation-must-c
+  prompt: qwen3-omni-s2tt-en2zh
+  evaluator: bleu-zh
+  agg: bleu-zh
+  note: MuST-C en→zh-CN S2TT (tst-COMMON + tst-HE segmented clips). Edge s0/s1/s2 ready.
+  subset_record_id: must_c__test__en_zh_tst-COMMON+HE__speech_translation__speech_translation__unknown__unknown__78bec5c2ae
+- id: speech_translation__gigast
+  capability: speech_translation
+  benchmark: gigast
+  status: ok
+  suite: main
+  dataset: native-speech-translation-gigast
+  prompt: qwen3-omni-s2tt-en2zh
+  evaluator: bleu-zh
+  agg: bleu-zh
+  note: GigaST en→zh-CN S2TT (test_v3 professional human translation). Edge s0/s1/s2 ready.
+  subset_record_id: gigast__test__en_zh_test_v3__speech_translation__speech_translation__unknown__unknown__f27187e93d
+- id: speech_translation__fleurs_en_zh
+  capability: speech_translation
+  benchmark: fleurs_en_zh
+  status: ok
+  suite: main
+  dataset: native-speech-translation-fleurs-en-zh
+  prompt: qwen3-omni-s2tt-en2zh
+  evaluator: bleu-zh
+  agg: bleu-zh
+  note: FLEURS en→zh-CN S2TT (official test, n-way parallel). Edge s0/s1/s2 ready.
+  subset_record_id: fleurs_en_zh__test__en_zh_test__speech_translation__speech_translation__unknown__unknown__f97eb42360
+- id: speech_translation__fleurs_zh_en
+  capability: speech_translation
+  benchmark: fleurs_zh_en
+  status: ok
+  suite: main
+  dataset: native-speech-translation-fleurs-zh-en
+  prompt: qwen3-omni-s2tt-zh2en
+  evaluator: bleu
+  agg: bleu
+  note: FLEURS zh-CN→en S2TT (official test, n-way parallel). Edge s0/s1/s2 ready.
+  subset_record_id: fleurs_zh_en__test__zh_en_test__speech_translation__speech_translation__unknown__unknown__4757ea92e1
 - id: speech_translation__mmsu
   capability: speech_translation
   benchmark: mmsu

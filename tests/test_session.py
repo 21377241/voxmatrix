@@ -221,6 +221,12 @@ def test_suite_optionally_writes_cross_benchmark_aggregation(
             "output_root": str(tmp_path),
             "benchmarks": [{"dataset": "placeholder"}],
             "use_model_pool": "off",
+            "edge_eval": {
+                "audio_track": "s1",
+                "text_track": "s2",
+                "qc_stage": "s3",
+                "slot_map_index_key": "full_s3",
+            },
             "suite_aggregation": {
                 "report_format": "nested",
                 "min_slice_size": 1,
@@ -233,4 +239,13 @@ def test_suite_optionally_writes_cross_benchmark_aggregation(
     aggregate = json.loads(aggregate_path.read_text(encoding="utf-8"))
     assert aggregate["sample_count"] == 1
     assert aggregate["by_capability"]["acoustic_scene"]["accuracy"] == 1.0
+    assert aggregate["audio_track"] == "s1"
+    assert aggregate["text_track"] == "s2"
+    assert aggregate["qc_stage"] == "s3"
+    assert aggregate["edge_eval"]["slot_map_index_key"] == "full_s3"
+    assert manifest["audio_track"] == "s1"
+    assert manifest["text_track"] == "s2"
+    assert manifest["qc_stage"] == "s3"
     assert manifest["suite_aggregation"]["output"] == str(aggregate_path)
+    assert manifest["suite_aggregation"]["audio_track"] == "s1"
+    assert manifest["suite_aggregation"]["qc_stage"] == "s3"

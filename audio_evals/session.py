@@ -546,6 +546,14 @@ def run_suite(config: Dict[str, Any], phase: str = "all") -> Dict[str, Any]:
             min_slice_size=aggregation_options["min_slice_size"],
             metric_fields=aggregation_options["metric_fields"],
         )
+        edge_eval = config.get("edge_eval")
+        if isinstance(edge_eval, dict) and edge_eval:
+            # Force track tags onto the score report so runs cannot omit them.
+            aggregate = dict(aggregate)
+            aggregate["audio_track"] = edge_eval.get("audio_track")
+            aggregate["text_track"] = edge_eval.get("text_track")
+            aggregate["qc_stage"] = edge_eval.get("qc_stage")
+            aggregate["edge_eval"] = edge_eval
         _atomic_json(aggregation_options["output"], aggregate)
         suite_aggregation = {
             "status": "ok",
@@ -555,6 +563,11 @@ def run_suite(config: Dict[str, Any], phase: str = "all") -> Dict[str, Any]:
             "input_file_count": len(event_files),
             "excluded_capabilities": aggregation_options["exclude_capabilities"],
         }
+        if isinstance(edge_eval, dict) and edge_eval:
+            suite_aggregation["audio_track"] = edge_eval.get("audio_track")
+            suite_aggregation["text_track"] = edge_eval.get("text_track")
+            suite_aggregation["qc_stage"] = edge_eval.get("qc_stage")
+            suite_aggregation["edge_eval"] = edge_eval
     manifest = {
         "schema_version": "evaluation-session/1.0",
         "run_id": run_id,
@@ -569,6 +582,12 @@ def run_suite(config: Dict[str, Any], phase: str = "all") -> Dict[str, Any]:
         ),
         "benchmarks": results,
     }
+    edge_eval_cfg = config.get("edge_eval")
+    if isinstance(edge_eval_cfg, dict) and edge_eval_cfg:
+        manifest["audio_track"] = edge_eval_cfg.get("audio_track")
+        manifest["text_track"] = edge_eval_cfg.get("text_track")
+        manifest["qc_stage"] = edge_eval_cfg.get("qc_stage")
+        manifest["edge_eval"] = edge_eval_cfg
     if suite_aggregation is not None:
         manifest["suite_aggregation"] = suite_aggregation
     _atomic_json(os.path.join(output_root, "session.json"), manifest)
