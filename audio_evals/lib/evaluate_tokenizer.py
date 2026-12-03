@@ -4,7 +4,26 @@
 
 import unicodedata
 
-from sacrebleu.tokenizers import TOKENIZERS
+try:
+    from sacrebleu.tokenizers import TOKENIZERS
+except ImportError:  # sacrebleu>=2.4 removed TOKENIZERS export
+    from sacrebleu.tokenizers import (
+        tokenizer_13a,
+        tokenizer_char,
+        tokenizer_intl,
+        tokenizer_ja_mecab,
+        tokenizer_none,
+        tokenizer_zh,
+    )
+
+    TOKENIZERS = {
+        "none": tokenizer_none.NoneTokenizer,
+        "13a": tokenizer_13a.Tokenizer13a,
+        "intl": tokenizer_intl.TokenizerV14International,
+        "zh": tokenizer_zh.TokenizerZh,
+        "ja-mecab": tokenizer_ja_mecab.TokenizerJaMecab,
+        "char": tokenizer_char.TokenizerChar,
+    }
 
 
 class EvaluationTokenizer(object):

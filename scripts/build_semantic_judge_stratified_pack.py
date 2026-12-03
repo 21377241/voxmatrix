@@ -196,7 +196,7 @@ def _sample(rows: List[Dict[str, Any]], n: int, rng: random.Random) -> List[Dict
 def _seed_from_existing_preds(capability: str, rubric: str) -> List[Dict[str, Any]]:
     """Prefer smoke/compare-pack rows that already have preds."""
     compare = Path(
-        "/mnt/afs/users/wangyl/VoxMatrix/scripts/data/semantic_judge_compare_pack.jsonl"
+        "/mnt/afs/wangyl/VoxMatrix/scripts/data/semantic_judge_compare_pack.jsonl"
     )
     rows: List[Dict[str, Any]] = []
     if not compare.is_file():
@@ -566,7 +566,7 @@ def main() -> int:
         "--out",
         type=Path,
         default=Path(
-            "/mnt/afs/users/wangyl/VoxMatrix/scripts/data/semantic_judge_stratified_pack.jsonl"
+            "/mnt/afs/wangyl/VoxMatrix/scripts/data/semantic_judge_stratified_pack.jsonl"
         ),
     )
     args = parser.parse_args()

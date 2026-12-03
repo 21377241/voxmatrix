@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export VOXMATRIX_ROOT="$ROOT"
-JOB="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+JOB="${JOB_BIN:-/mnt/afs/wangyl/job}"
 : "${NATIVE_OUTPUT_DIR:?set NATIVE_OUTPUT_DIR to the native run dir (outputs/native_runs/<run>)}"
 [[ -d "$NATIVE_OUTPUT_DIR/main" ]] || { echo "no native results under $NATIVE_OUTPUT_DIR/main" >&2; exit 2; }
 cd "$ROOT"

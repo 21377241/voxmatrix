@@ -12,7 +12,7 @@ qwen3-omni-audio:
     max_model_len: 32768
     truncation: "false"
     temperature: 0.0
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni
     requirements_path: ""
 
 qwen3-omni-speech:
@@ -24,7 +24,7 @@ qwen3-omni-speech:
     max_model_len: 32768
     gpu_memory_utilization: 0.88
     temperature: 0.6
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni
     requirements_path: ""
 
 # Alias kept for older submit scripts.
@@ -37,7 +37,7 @@ qwen3-omni-speech-vllm-omni:
     max_model_len: 32768
     gpu_memory_utilization: 0.88
     temperature: 0.6
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni
     requirements_path: ""
 
 # Cap thinker tokens for judge; short-output prompt rules in llm_judge_prompts.
@@ -48,9 +48,12 @@ qwen3-omni-thinking:
     speech: false
     max_new_tokens: 2048
     max_model_len: 32768
+    # Default 1 keeps legacy serial judges safe; dialogue concurrent path
+    # overrides via QWEN3_OMNI_MAX_NUM_SEQS.
+    max_num_seqs: 1
     truncation: "false"
     temperature: 0.0
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni
     requirements_path: ""
 
 # --- Rollbacks ---
@@ -87,7 +90,7 @@ qwen3-omni-audio-plain-vllm:
     max_new_tokens: 8192
     max_model_len: 32768
     truncation: "false"
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm
     requirements_path: ""
 
 qwen3-omni-thinking-plain-vllm:
@@ -97,5 +100,5 @@ qwen3-omni-thinking-plain-vllm:
     max_new_tokens: 2048
     max_model_len: 32768
     truncation: "false"
-    env_path: /mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm
+    env_path: /mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm
     requirements_path: ""

@@ -14,10 +14,10 @@ NATIVE = ROOT / "mesh_eval" / "data" / "native"
 ANN = ROOT / "annotation" / "benchmark_subset_manifest.jsonl"
 REG = ROOT / "mesh_eval" / "registry" / "dataset" / "unified_speech.yaml"
 CAT = ROOT / "suites" / "native" / "catalog.yaml"
-P8 = Path("/mnt/afs/users/wangyl/8p31/runs")
-SMOKE_ASR = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_asr_all")
-SMOKE_DIAR = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_diar_all")
-SMOKE_ATTR = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_attr_all")
+P8 = Path("/mnt/afs/wangyl/8p31/runs")
+SMOKE_ASR = Path("/mnt/afs/wangyl/VoxMatrix/smoke_asr_all")
+SMOKE_DIAR = Path("/mnt/afs/wangyl/VoxMatrix/smoke_diar_all")
+SMOKE_ATTR = Path("/mnt/afs/wangyl/VoxMatrix/smoke_attr_all")
 
 EXCLUDE = {
     ("asr", "aishell_2"): "resource_status unavailable",

@@ -2,7 +2,7 @@
 # GPU-node: Native multi_turn_dialogue — official-protocol judges with the local Thinking judge.
 # main = VocalBench/zh, VoiceBench MTBench, AudioAgentBench (text SUT); tts = MTalk (speech SUT).
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"

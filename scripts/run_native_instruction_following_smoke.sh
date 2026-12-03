@@ -2,7 +2,7 @@
 # GPU-node: Native instruction_following — VoiceBench (text IFEval) + VocalBench/zh (speech IF).
 # Suites are split: main = VoiceBench; tts = VocalBench speech+extract_audio+audio rubric.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"

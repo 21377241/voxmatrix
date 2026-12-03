@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_COMPARE = Path("/tmp/semantic_judge_track_compare.json")
 DEFAULT_PRICE = ROOT / "scripts" / "data" / "semantic_llm_judge_pricing.yaml"
-DEFAULT_OUT = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_LLM-Judge_API开销估算.md")
+DEFAULT_OUT = Path("/mnt/afs/wangyl/8p31/交付/开放语义_LLM-Judge_API开销估算.md")
 
 # Heuristic fallbacks if compare run has no usage (tokens / call)
 FALLBACK_TOKENS = {
@@ -182,9 +182,9 @@ def render_md(
             "```bash",
             "export OPENAI_API_KEY=...",
             "export OPENAI_BASE_URL=https://api.chatanywhere.tech/v1",
-            "PYTHONPATH=/mnt/afs/users/wangyl/VoxMatrix \\",
+            "PYTHONPATH=/mnt/afs/wangyl/VoxMatrix \\",
             "  python scripts/compare_semantic_llm_judge_tracks.py --rebuild-pack",
-            "PYTHONPATH=/mnt/afs/users/wangyl/VoxMatrix \\",
+            "PYTHONPATH=/mnt/afs/wangyl/VoxMatrix \\",
             "  python scripts/estimate_semantic_llm_judge_cost.py",
             "```",
             "",

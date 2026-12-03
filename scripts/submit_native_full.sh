@@ -9,7 +9,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export VOXMATRIX_ROOT="$ROOT"
-JOB="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+JOB="${JOB_BIN:-/mnt/afs/wangyl/job}"
 CAP="${1:?capability id(s), comma-separated, e.g. acoustic_scene}"
 shift
 NAME="${RUN_NAME:-${CAP//,/-}}"

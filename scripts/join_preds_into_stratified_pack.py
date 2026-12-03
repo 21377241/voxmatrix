@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-ROOT = Path("/mnt/afs/users/wangyl")
+ROOT = Path("/mnt/afs/wangyl")
 DEFAULT_UNDERTEST = (
     ROOT / "VoxMatrix/scripts/data/semantic_judge_undertest_preds.jsonl"
 )

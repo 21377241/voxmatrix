@@ -4,7 +4,7 @@
 # A1B_REPLICAS=N launches N sharded judge workers (one GPU each via CUDA_VISIBLE_DEVICES).
 set -euo pipefail
 
-VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix}"
+VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix}"
 cd "${VOXMATRIX_ROOT}"
 export PYTHONPATH="${VOXMATRIX_ROOT}"
 
@@ -28,7 +28,7 @@ UNDERTEST_OUT="${UNDERTEST_OUT:-${DATA_DIR}/semantic_judge_undertest_preds.jsonl
 OUT_DIR="${OUT_DIR:-${VOXMATRIX_ROOT}/output/a1b_paired_judge}"
 mkdir -p "${OUT_DIR}"
 OUT="${OUT:-${OUT_DIR}/semantic_judge_a1b_full.json}"
-REPORT_AUTO="${REPORT_AUTO:-/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md}"
+REPORT_AUTO="${REPORT_AUTO:-/mnt/afs/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md}"
 # Formal case-study report is locked; job merge must NOT overwrite it.
 REPORT="${REPORT:-${REPORT_AUTO}}"
 ASR_CACHE="${ASR_CACHE:-${OUT_DIR}/asr_cache}"

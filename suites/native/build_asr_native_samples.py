@@ -45,10 +45,10 @@ CV_EN_ROOT = Path(
 # Official TEST_NET shorts are not unpacked on disk (aes.tgz only); reuse the
 # already-decoded segment wavs once into asr_eval_clips as L0-derived eval audio.
 WENET_SMOKE_AUDIO = Path(
-    "/mnt/afs/users/wangyl/VoxMatrix/smoke_asr_extra/wenetspeech/audio"
+    "/mnt/afs/wangyl/VoxMatrix/smoke_asr_extra/wenetspeech/audio"
 )
 WENET_SMOKE_MANIFEST = Path(
-    "/mnt/afs/users/wangyl/VoxMatrix/smoke_asr_extra/wenetspeech/manifest.jsonl"
+    "/mnt/afs/wangyl/VoxMatrix/smoke_asr_extra/wenetspeech/manifest.jsonl"
 )
 
 

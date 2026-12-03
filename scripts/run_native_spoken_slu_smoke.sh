@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GPU-node: Native Spoken SLU smoke (FSC + SLURP intent/slots via vLLM-Omni thinker-only).
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
@@ -14,7 +14,7 @@ export NATIVE_FULL_LIMIT="${NATIVE_FULL_LIMIT:-${NATIVE_LIMIT:-10}}"
 unset NATIVE_SLOT_FILTER || true
 PY="${VOXMATRIX_PYTHON}"
 
-ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
+ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
 echo "[native-slu] python=$PY cuda=$CUDA_VISIBLE_DEVICES filter=$NATIVE_CAPABILITY_FILTER limit=$NATIVE_LIMIT"
 echo "[native-slu] omni_env=$ENV_OMNI"
 [[ -x "$ENV_OMNI/bin/python" ]] || {

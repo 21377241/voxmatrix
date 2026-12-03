@@ -1,8 +1,8 @@
 # Source before preflight / GPU run. Does not load the 30B model.
-VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 export VOXMATRIX_ROOT
 export PYTHONPATH="${VOXMATRIX_ROOT}${PYTHONPATH:+:$PYTHONPATH}"
-export VOXMATRIX_FULL_EVAL_ROOT="${VOXMATRIX_FULL_EVAL_ROOT:-/mnt/afs/users/wangyl/vocal_bench/work/full_eval}"
+export VOXMATRIX_FULL_EVAL_ROOT="${VOXMATRIX_FULL_EVAL_ROOT:-/mnt/afs/wangyl/vocal_bench/work/full_eval}"
 export MESH_FULL_EVAL_ROOT="${MESH_FULL_EVAL_ROOT:-$VOXMATRIX_FULL_EVAL_ROOT}"
 export VOXMATRIX_SUBSET_MANIFEST="${VOXMATRIX_SUBSET_MANIFEST:-${VOXMATRIX_ROOT}/annotation/benchmark_subset_manifest.jsonl}"
 export VOXMATRIX_PYTHON="${VOXMATRIX_PYTHON:-/mnt/afs/conda/envs/audioeval/bin/python}"

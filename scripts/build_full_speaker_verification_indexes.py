@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "mesh_eval/data/full/speaker_verification"
 
 VERI = Path(
-    "/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/references/voxceleb1/veri_test.txt"
+    "/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/references/voxceleb1/veri_test.txt"
 )
 WAV_ROOTS = [
     Path(

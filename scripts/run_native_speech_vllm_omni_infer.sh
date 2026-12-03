@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phase 1: speech SUT inference only (vLLM-Omni). Writes jsonl + AFS wavs; no judge.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
@@ -17,7 +17,7 @@ unset NATIVE_CAPABILITY_FILTER || true
 export VOXMATRIX_SESSION_PHASE=inference
 PY="${VOXMATRIX_PYTHON}"
 
-ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
+ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
 if [[ ! -x "$ENV_OMNI/bin/python" ]]; then
   echo "missing vllm-omni env: $ENV_OMNI" >&2
   exit 2

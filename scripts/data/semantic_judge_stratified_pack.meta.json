@@ -13,6 +13,6 @@
     "code_switch|binary": 30
   },
   "seed": 42,
-  "out": "/mnt/afs/users/wangyl/VoxMatrix/scripts/data/semantic_judge_stratified_pack.jsonl",
+  "out": "/mnt/afs/wangyl/VoxMatrix/scripts/data/semantic_judge_stratified_pack.jsonl",
   "note": "code_switch|binary restored"
 }

@@ -2,7 +2,7 @@
 # Smoke: speech_generation (LibriTTS) + VocalBench IF via vLLM-Omni speech backend.
 # Does not change default HF speech_model; override via NATIVE_SPEECH_MODEL.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
@@ -18,7 +18,7 @@ export NATIVE_SLOT_FILTER="${NATIVE_SLOT_FILTER:-speech_generation__libritts,ins
 unset NATIVE_CAPABILITY_FILTER || true
 PY="${VOXMATRIX_PYTHON}"
 
-ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
+ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
 if [[ ! -x "$ENV_OMNI/bin/python" ]]; then
   echo "missing vllm-omni env: $ENV_OMNI (run qwen3_omni_long_audio/jobs/prepare_vllm_omni_env.sh)" >&2
   exit 2

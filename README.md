@@ -33,6 +33,19 @@ The clean-mainline entry is `suites/native/` (10 samples per executable
 capability × dataset pair). Capability routing uses
 `annotation/benchmark_subset_manifest.jsonl`.
 
+**Eval ownership:** maintain evaluation in this repo; read data from its real
+storage paths; keep `edge_eval_pipeline` (and similar) for data processing only.
+See [`docs/capability_audit/eval_ownership.md`](docs/capability_audit/eval_ownership.md).
+
+For **s5 × Qwen2.5-Omni** one-click eval (ASR / ST / dialogue), **always start here**:
+
+```bash
+bash scripts/oneclick_s5_omni_eval.sh
+# docs: docs/capability_audit/s5_omni_oneclick.md
+# also: submit_s5_omni_dialogue_judge.sh / submit_s5_omni_comet.sh /
+#       rebuild_s5_omni_reports.sh / submit_s5_omni_report_serve.sh
+```
+
 ## Installation
 
 Python 3.10 or newer is required.

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NATIVE = ROOT / "mesh_eval" / "data" / "native"
 CLIPS = NATIVE / "eval_clips"
 ANN = Path(
-    "/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/benchmark_subset_manifest.jsonl"
+    "/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/benchmark_subset_manifest.jsonl"
 )
 FFMPEG = "/mnt/afs/conda/envs/audioeval/bin/ffmpeg"
 LIMIT = 10
@@ -26,9 +26,9 @@ MMSU_ROOT = Path("/mnt/afs/eval_data/benchmarks/MMSU")
 MMSU_JSONL = MMSU_ROOT / "mmsu_audioqa.jsonl"
 
 # Existing smoke window packs: physical clips only; rewrite into eval_clips/.
-SMOKE_DIAR = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_diar_all")
-SMOKE_ATTR = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_attr_all")
-P8 = Path("/mnt/afs/users/wangyl/8p31/runs")
+SMOKE_DIAR = Path("/mnt/afs/wangyl/VoxMatrix/smoke_diar_all")
+SMOKE_ATTR = Path("/mnt/afs/wangyl/VoxMatrix/smoke_attr_all")
+P8 = Path("/mnt/afs/wangyl/8p31/runs")
 
 MMSU_PREFIX = {
     "acoustic_scene": ["MMSU_background_scene_recognition_"],
@@ -898,7 +898,7 @@ def build_libritts() -> list[dict]:
 def build_voxceleb1() -> list[dict]:
     """Native smoke: 5 same + 5 diff trials, stride across veri_test (not first-10)."""
     veri = Path(
-        "/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/references/voxceleb1/veri_test.txt"
+        "/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/references/voxceleb1/veri_test.txt"
     )
     roots = [
         Path("/mnt/afs/oss_data/datasets/03_multi_speaker/VoxCeleb_1_2_multi_speaker_multi_speaker/juliuscn/voxceleb/vox1/wav"),

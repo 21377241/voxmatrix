@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GPU-node: judge-only MTalk comparison (soft / strict / strict_force) on saved SUT outputs.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 # shellcheck disable=SC1091
 source "$ROOT/suites/native/env.sh"
 cd "$ROOT"

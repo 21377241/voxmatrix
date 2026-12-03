@@ -108,7 +108,10 @@ metrics:
     evaluator: mesh-dialogue-mtalk-rubric
     status: requires_offline_model
     dependencies: [qwen3-omni-thinking]
-    notes: MTalk rubric protocol, share of satisfied general + specific criteria
+    notes: >
+      MTalk rubric share of satisfied criteria. Official S2S uses
+      mesh-dialogue-mtalk-rubric; text-only SUT uses mesh-dialogue-mtalk-text-rubric
+      (same metric names, judge_modality=text; not interchangeable with S2S scores).
   rubric_general:
     category: judge
     evaluator: mesh-dialogue-mtalk-rubric

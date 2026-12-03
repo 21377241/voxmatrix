@@ -21,6 +21,31 @@ Protocols (``protocol`` constructor argument):
     response hint + model audio concatenated with 1 s silence, judged once with
     the general and once with the sample-specific rubric (0/1 per criterion).
     Metrics ``rubric_general``, ``rubric_specific``, ``rubric_score``.
+    Requires speech-to-speech outputs from the SUT.
+
+``mtalk_text_rubric``
+    Text-only adaptation for SUTs that emit assistant **text** (no talker /
+    no ``audio_responses``). Same general+specific rubric IDs and metrics, but
+    the judge sees a text dialogue transcript instead of concatenated audio.
+    Prefer ``pred={"responses":[r1,...,rT]}`` aligned 1:1 with user turns
+    (from ``mtalk_audio_rollout_text`` inference); a single last-turn string is
+    legacy-compatible (middle turns padded empty). This is the VoxMatrix
+    text-SUT 口径变体; do not claim it equals official speech-to-speech MTalk
+    scores. Adds ``judge_modality=text``.
+
+Text-only SUT routing (``resolve_dialogue_protocol``):
+    vocalbench / vocalbench_zh → ``vocalbench_multi_round``
+    voicebench → ``voicebench_mtbench``
+    audioagentbench* → ``audioagentbench``
+    mtalk_bench → ``mtalk_text_rubric`` (audio SUT still uses ``mtalk_rubric``)
+
+Inference 组话 (text Omni / edge; formal 口径 in docs/capability_audit/):
+    mtalk_bench → all-turn user audio + self-generated assistant text
+    vocalbench* → oracle text history + last-turn user audio (strip last gold)
+    voicebench → two-turn user audio + self-generated text
+
+Protocols are **not** merged into one judge prompt; the outer shell
+(model / parse-fail / not_evaluated) is shared.
 
 ``force_close_thinking_tokens`` > 0 asks the vLLM-Omni judge to close an
 unfinished thinking block at the token cap and continue for that many tokens;
@@ -53,7 +78,43 @@ PROTOCOLS = (
     "voicebench_mtbench",
     "audioagentbench",
     "mtalk_rubric",
+    "mtalk_text_rubric",
 )
+
+# Canonical text-SUT protocol map (edge_eval / Omni disable_talker path).
+TEXT_SUT_PROTOCOL_BY_BENCHMARK = {
+    "vocalbench": "vocalbench_multi_round",
+    "vocalbench_zh": "vocalbench_multi_round",
+    "voicebench": "voicebench_mtbench",
+    "mtalk_bench": "mtalk_text_rubric",
+    "audioagentbench": "audioagentbench",
+    "audioagentbench_suite": "audioagentbench",
+}
+
+
+def resolve_dialogue_protocol(
+    benchmark: str,
+    *,
+    answer_type: str = "text",
+    track: str | None = None,
+) -> str:
+    """Pick the MultiTurnDialogueEvaluator protocol for a benchmark.
+
+    ``answer_type=text`` is the default VoxMatrix edge / Omni capability path
+    (assistant emits text only). ``answer_type=audio`` keeps official MTalk
+    speech-to-speech rubric. Protocols are **not** merged into one prompt.
+    """
+    key = str(benchmark or "").strip().lower()
+    modality = str(answer_type or "text").strip().lower()
+    if modality in {"audio", "speech", "speech_to_speech"}:
+        if key in {"mtalk_bench", "mtalk"}:
+            return "mtalk_rubric"
+    if key in TEXT_SUT_PROTOCOL_BY_BENCHMARK:
+        return TEXT_SUT_PROTOCOL_BY_BENCHMARK[key]
+    raise ValueError(
+        f"no dialogue protocol for benchmark={benchmark!r} answer_type={answer_type!r} track={track!r}"
+    )
+
 
 _THINK_CLOSE = "</think>"
 # Must match FORCE_CLOSE_TEXT in audio_evals/lib/qwen3-omni-vllm-omni/main.py.
@@ -524,12 +585,19 @@ def parse_mtalk_scores(raw: Any, criteria: Sequence[str]) -> Optional[Dict[str, 
     return None
 
 
-def _mtalk_suffix(criteria: Sequence[str], strict: bool = False) -> str:
-    head = (
-        "\n\nThe attached audio is the whole dialogue: for each turn a spoken turn marker, the user's "
-        "audio, a spoken 'model response' marker, then the model's spoken response."
-        f"\nScore exactly these criterion IDs: {', '.join(criteria)}."
-    )
+def _mtalk_suffix(criteria: Sequence[str], strict: bool = False, *, modality: str = "audio") -> str:
+    if modality == "text":
+        head = (
+            "\n\nThe following is the whole dialogue as TEXT (text-only SUT; there is no model speech). "
+            "Judge the assistant text replies against the rubric criteria."
+            f"\nScore exactly these criterion IDs: {', '.join(criteria)}."
+        )
+    else:
+        head = (
+            "\n\nThe attached audio is the whole dialogue: for each turn a spoken turn marker, the user's "
+            "audio, a spoken 'model response' marker, then the model's spoken response."
+            f"\nScore exactly these criterion IDs: {', '.join(criteria)}."
+        )
     if strict:
         from audio_evals.evaluator.llm_judge_prompts import OUTPUT_JSON_OBJECT
 
@@ -538,6 +606,24 @@ def _mtalk_suffix(criteria: Sequence[str], strict: bool = False) -> str:
         "\n(Keep private reasoning inside <think>...</think> and brief. After it, output only one "
         "JSON object mapping each criterion ID to 1 or 0.)"
     )
+
+
+def mtalk_text_dialogue_transcript(
+    *,
+    user_turns: Sequence[str],
+    model_turns: Sequence[str],
+) -> str:
+    """Serialize user/model turns for ``mtalk_text_rubric`` (no audio)."""
+    lines = ["# Dialogue Transcript (text-only SUT)", ""]
+    n = max(len(user_turns), len(model_turns))
+    for i in range(n):
+        lines.append(f"## Turn {i + 1}")
+        if i < len(user_turns):
+            lines.append(f"User: {user_turns[i]}")
+        if i < len(model_turns):
+            lines.append(f"Assistant: {model_turns[i]}")
+        lines.append("")
+    return "\n".join(lines).strip() + "\n"
 
 
 def concat_dialogue_audio(segments: Sequence[str], output_path: Path, silence_path: Optional[str]) -> Path:
@@ -795,7 +881,10 @@ class MultiTurnDialogueEvaluator(Evaluator):
                 {
                     "role": "user",
                     "contents": [
-                        {"type": "text", "value": rubric + _mtalk_suffix(criteria, self.strict_output_rules)},
+                        {
+                            "type": "text",
+                            "value": rubric + _mtalk_suffix(criteria, self.strict_output_rules, modality="audio"),
+                        },
                         {"type": "audio", "value": str(dialogue_wav)},
                     ],
                 }
@@ -814,6 +903,80 @@ class MultiTurnDialogueEvaluator(Evaluator):
             result[f"criteria_{kind}"] = json.dumps(scores, sort_keys=True)
             all_scores.extend(scores.values())
         result["rubric_score"] = sum(all_scores) / len(all_scores)
+        result["judge_modality"] = "audio"
+        return result
+
+    def _mtalk_text(self, pred: Any, reference: Mapping[str, Any], kwargs: Mapping[str, Any]) -> Dict[str, Any]:
+        """Text-only MTalk rubric for SUTs without speech output."""
+        user_turns = [str(item) for item in reference.get("user_turns") or reference.get("turns") or []]
+        if not user_turns:
+            # Fall back to message history: last N user texts
+            messages = (kwargs.get("input") or {}).get("messages") or reference.get("messages") or []
+            user_turns = []
+            for message in messages:
+                if message.get("role") != "user":
+                    continue
+                texts = [
+                    str(item.get("value") or item.get("text") or "")
+                    for item in (message.get("contents") or [])
+                    if isinstance(item, Mapping) and item.get("type") in {None, "text", ""}
+                ]
+                if not texts and message.get("content") is not None:
+                    texts = [str(message.get("content"))]
+                blob = "\n".join(t for t in texts if t).strip()
+                if blob:
+                    user_turns.append(blob)
+        model_turns = [_truncate(item, self.max_response_chars) for item in _responses(pred)]
+        if not user_turns or not any(t.strip() for t in model_turns):
+            return self._not_evaluated(
+                "mtalk_text_rubric needs user turn texts and at least one assistant text response"
+            )
+        # Preferred: one assistant text per user turn (audio-rollout text SUT).
+        # Legacy single final reply: keep only on the last turn (empty priors).
+        if len(model_turns) == len(user_turns):
+            pass
+        elif len(model_turns) == 1 and len(user_turns) > 1:
+            model_turns = [""] * (len(user_turns) - 1) + model_turns
+        else:
+            return self._not_evaluated(
+                f"mtalk_text_rubric expected {len(user_turns)} assistant texts, "
+                f"got {len(model_turns)}"
+            )
+        transcript = mtalk_text_dialogue_transcript(user_turns=user_turns, model_turns=model_turns)
+        result: Dict[str, Any] = {
+            "status": "evaluated",
+            "judge_modality": "text",
+            "dialogue_transcript": transcript[:4000],
+        }
+        all_scores: List[int] = []
+        for kind in ("general", "specific"):
+            rubric = str(reference.get(f"rubric_{kind}") or "")
+            criteria = mtalk_criteria_ids(rubric)
+            if not criteria:
+                raise ValueError(f"MTalk {kind} rubric has no criteria ids")
+            user_prompt = (
+                rubric
+                + _mtalk_suffix(criteria, self.strict_output_rules, modality="text")
+                + "\n\n"
+                + transcript
+            )
+            scores, raw, _ = self._ask(
+                self._text_messages(user_prompt),
+                lambda text: parse_mtalk_scores(text, criteria),
+            )
+            forced = int(_FORCE_CLOSE_MARK in raw)
+            if scores is None:
+                return self._failed(
+                    raw,
+                    failed_rubric=kind,
+                    judge_modality="text",
+                    **{f"judge_forced_close_{kind}": forced},
+                )
+            result[f"judge_forced_close_{kind}"] = forced
+            result[f"rubric_{kind}"] = sum(scores.values()) / len(scores)
+            result[f"criteria_{kind}"] = json.dumps(scores, sort_keys=True)
+            all_scores.extend(scores.values())
+        result["rubric_score"] = sum(all_scores) / len(all_scores)
         return result
 
     def _eval(self, pred: Any, label: Any, **kwargs: Any) -> Dict[str, Any]:
@@ -823,6 +986,7 @@ class MultiTurnDialogueEvaluator(Evaluator):
             "voicebench_mtbench": self._mtbench,
             "audioagentbench": self._audioagentbench,
             "mtalk_rubric": self._mtalk,
+            "mtalk_text_rubric": self._mtalk_text,
         }[self.protocol]
         result = handler(pred, reference, kwargs)
         result.setdefault("judge_protocol", self.protocol)

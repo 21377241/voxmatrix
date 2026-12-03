@@ -3,7 +3,7 @@
 # Defaults run the formal set (20 families x 4 buckets = 80 rows per slot).
 # Smoke: WINDOWED_LIMIT=8 (= 2 complete families). Output dir comes from env.sh (one per run).
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
@@ -15,7 +15,7 @@ export NATIVE_LIMIT="${WINDOWED_LIMIT:-80}"
 export NATIVE_SLOT_FILTER="${WINDOWED_SLOTS_FILTER:-$WINDOWED_SLOTS}"
 PY="${VOXMATRIX_PYTHON}"
 
-ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/users/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
+ENV_OMNI="${QWEN3_VLLM_OMNI_ENV:-/mnt/afs/wangyl/qwen3_omni_long_audio/envs/vllm_omni}"
 echo "[windowed] python=$PY cuda=$CUDA_VISIBLE_DEVICES limit=$NATIVE_LIMIT"
 echo "[windowed] slots=$NATIVE_SLOT_FILTER"
 echo "[windowed] output=$NATIVE_OUTPUT_DIR"

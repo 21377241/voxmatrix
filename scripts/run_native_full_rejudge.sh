@@ -5,7 +5,7 @@
 #   REJUDGE_LIMIT=N                           optional; first N rows only (smoke check)
 # Writes to $NATIVE_OUTPUT_DIR/{main,tts}; the source run is left untouched.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 : "${REJUDGE_SRC:?set REJUDGE_SRC to the finished full run directory}"
 : "${NATIVE_OUTPUT_DIR:?set NATIVE_OUTPUT_DIR}"

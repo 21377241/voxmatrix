@@ -23,7 +23,7 @@ annotation/benchmark_subset_manifest.jsonl  →  catalog 选槽
 在仓库根目录、`audioeval` 环境中：
 
 ```bash
-cd /mnt/afs/users/wangyl/VoxMatrix-clean
+cd /mnt/afs/wangyl/VoxMatrix-clean
 source suites/native/env.sh
 
 # 1) 句级 ASR：annotation → asr_*.jsonl（必要时裁到 asr_eval_clips/）
@@ -51,7 +51,7 @@ source suites/native/env.sh
 本机无 GPU，只做预检：
 
 ```bash
-cd /mnt/afs/users/wangyl/VoxMatrix-clean
+cd /mnt/afs/wangyl/VoxMatrix-clean
 source suites/native/env.sh
 "$VOXMATRIX_PYTHON" suites/native/preflight.py
 ```

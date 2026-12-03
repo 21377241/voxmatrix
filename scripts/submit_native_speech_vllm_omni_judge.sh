@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export VOXMATRIX_ROOT="$ROOT"
-JOB="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+JOB="${JOB_BIN:-/mnt/afs/wangyl/job}"
 GPUS="${GPUS:-4}"
 : "${NATIVE_OUTPUT_DIR:?set NATIVE_OUTPUT_DIR to the infer run dir (outputs/native_runs/<run>)}"
 [[ -d "$NATIVE_OUTPUT_DIR/tts" ]] || { echo "no tts outputs under $NATIVE_OUTPUT_DIR" >&2; exit 2; }

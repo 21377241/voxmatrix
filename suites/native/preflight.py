@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 
 os.environ.setdefault(
     "VOXMATRIX_FULL_EVAL_ROOT",
-    "/mnt/afs/users/wangyl/vocal_bench/work/full_eval",
+    "/mnt/afs/wangyl/vocal_bench/work/full_eval",
 )
 os.environ.setdefault("MESH_FULL_EVAL_ROOT", os.environ["VOXMATRIX_FULL_EVAL_ROOT"])
 os.environ.setdefault(
@@ -38,7 +38,7 @@ from mesh_eval.core.subset_manifest import (  # noqa: E402
 )
 
 MODEL_PATH = Path("/mnt/afs/models/Qwen3-Omni-30B-A3B-Instruct")
-MODEL_ENV = Path("/mnt/afs/users/wangyl/VoxMatrix/envs/qwen3-omni")
+MODEL_ENV = Path("/mnt/afs/wangyl/VoxMatrix/envs/qwen3-omni")
 if not os.environ.get("NATIVE_OUTPUT_DIR"):
     from datetime import datetime
 

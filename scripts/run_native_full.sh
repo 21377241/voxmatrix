@@ -4,7 +4,7 @@
 # NativeClipDataset jsonl (IF / multi_turn / spoken_slu included). No row limit unless
 # NATIVE_FULL_LIMIT is set. Existing outputs/native_full/* runs are left untouched.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 if [[ -z "${NATIVE_CAPABILITY_FILTER:-}" && -z "${NATIVE_SLOT_FILTER:-}" ]]; then
   echo "[native-full] set NATIVE_CAPABILITY_FILTER or NATIVE_SLOT_FILTER (one capability per job)" >&2

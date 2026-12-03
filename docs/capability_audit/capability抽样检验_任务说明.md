@@ -2,7 +2,7 @@
 
 > 日期：2026-08-30  
 > 对象：三人并行，对每个 capability 下的 benchmark 做实际检验  
-> 能力与数据对照：`/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/task_inventory_capability.csv`
+> 能力与数据对照：`/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/task_inventory_capability.csv`
 
 ---
 
@@ -10,7 +10,7 @@
 
 评测流程已经跑通，链路能出分。但每个 capability 下挂了多个 benchmark，**现有评测结果并不可靠**：切片、路径类型、音频格式、Prompt/任务形态、归一化、指标口径等细节会把分数做虚或做崩。这些问题只能对着真实样本查。**不要直接改数据**；能判断的提出方案并及时反馈，不能假定「流程通了分数就可信」。
 
-`asr` 与 `long_form_asr` 已按此做过一轮（每集约 10 条），并写进 `/mnt/afs/users/wangyl/VoxMatrix/问题记录.md`，**不必重做听音**。本轮覆盖其余可执行 capability。
+`asr` 与 `long_form_asr` 已按此做过一轮（每集约 10 条），并写进 `/mnt/afs/wangyl/VoxMatrix/问题记录.md`，**不必重做听音**。本轮覆盖其余可执行 capability。
 
 **本轮略过：**
 
@@ -200,14 +200,14 @@ git checkout "add capability"
 | 权重 | `/mnt/afs/models/Qwen3-Omni-30B-A3B-Instruct` |
 | Registry 名（smoke 已用） | `qwen3-omni-local` |
 | 适配器 | `audio_evals.models.qwen3_omni.Qwen3Omni` |
-| 隔离环境 | `/mnt/afs/users/wangyl/VoxMatrix/envs/qwen3-omni` |
-| 配置示例 | `/mnt/afs/users/wangyl/VoxMatrix/smoke_asr_all/registry/model/qwen3_omni_local.yaml` |
+| 隔离环境 | `/mnt/afs/wangyl/VoxMatrix/envs/qwen3-omni` |
+| 配置示例 | `/mnt/afs/wangyl/VoxMatrix/smoke_asr_all/registry/model/qwen3_omni_local.yaml` |
 
 ### 数据集路径
 
 以这份 **subset 级索引** 为准，按 `framework.capability` + `benchmark.id` 找到自己负责的格子，再取路径：
 
-`/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/benchmark_subset_manifest.jsonl`
+`/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/benchmark_subset_manifest.jsonl`
 
 一行是一个 `(benchmark, subset, capability)`，抽 10 条时看这些字段：
 
@@ -233,5 +233,5 @@ git checkout "add capability"
 
 按 capability 抽 10 条：打开 jsonl，用 `id` 前缀过滤（与 `subset.selector.prefixes` 一致），例如说话人计数是 `MMSU_total_speaker_counting_`。不要用 `vocal_bench/work/full_eval/mmsu/final/manifest.jsonl` 里的绝对路径，那些仍指向已失效的 `oss_data`。
 
-能力定义（只读）：`/mnt/afs/users/wangyl/benchmark_annotation_audit/交接包_端侧语音Benchmark框架标注统计_0805/01_任务体系/Capability具体定义与任务边界.md`
+能力定义（只读）：`/mnt/afs/wangyl/benchmark_annotation_audit/交接包_端侧语音Benchmark框架标注统计_0805/01_任务体系/Capability具体定义与任务边界.md`
 

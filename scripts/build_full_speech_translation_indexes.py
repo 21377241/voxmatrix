@@ -14,7 +14,12 @@ MUSTC = Path("/mnt/afs/oss_data/datasets/07_speech_translation/MuST-C")
 GIGAST = Path("/mnt/afs/oss_data/datasets/07_speech_translation/GigaST_all")
 FLEURS = Path("/mnt/afs/oss_data/datasets/06_english_spoken_accent/FLEURS/raw")
 MMSU_ROOT = Path("/mnt/afs/eval_data/benchmarks/MMSU")
+MSLT_ZH_TEST = Path(
+    "/mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s0_raw/main/"
+    "MSLT_Corpus/Data/MSLT_Test_ZH_20170914"
+)
 OUT = ROOT / "mesh_eval/data/full/speech_translation"
+_MSLT_TAG_RE = re.compile(r"<[^>]+>")
 
 
 def build_covost(source_lang, target_lang, filename, output_name):
@@ -313,6 +318,102 @@ def build_fleurs(direction: str):
     return n, path
 
 
+def _read_mslt_snt(path: Path) -> str:
+    if not path.is_file():
+        return ""
+    raw = path.read_bytes()
+    if raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff"):
+        text = raw.decode("utf-16")
+    else:
+        text = raw.decode("utf-8", errors="replace")
+    text = text.strip("\ufeff").strip()
+    text = _MSLT_TAG_RE.sub(" ", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+
+
+def build_mslt_en_zh():
+    """MSLT v1.1 English Test → Chinese."""
+    data = Path(
+        "/mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s0_raw/main/"
+        "MSLT_Corpus/Data/MSLT_Test_EN_20170914"
+    )
+    rows = []
+    for wav in sorted(data.glob("*.T0.en.wav")):
+        stem = wav.name.split(".T0.")[0]
+        t2 = _read_mslt_snt(data / f"{stem}.T2.en.snt")
+        t1 = _read_mslt_snt(data / f"{stem}.T1.en.snt")
+        t3 = _read_mslt_snt(data / f"{stem}.T3.zh.snt")
+        if not t3 or not (t2 or t1):
+            continue
+        rows.append(
+            {
+                "schema_version": "full-index/1.0",
+                "sample_id": f"mslt_en_zh_{stem}",
+                "dataset": "mslt_en_zh",
+                "benchmark": "mslt_en_zh",
+                "capability": "speech_translation",
+                "protocol": "speech_translation",
+                "subset": "en_zh_test",
+                "split": "test",
+                "source_lang": "en",
+                "target_lang": "zh-CN",
+                "WavPath": str(wav.resolve()),
+                "question": "Translate the en speech into zh-CN. Output only the translation.",
+                "text": t3,
+                "answer": t3,
+                "source_index": str(data),
+                "mslt_utt_id": stem,
+                "mslt_src_track": "T2" if t2 else "T1",
+            }
+        )
+    path = OUT / "speech_translation_mslt_en_zh.jsonl"
+    from mesh_eval.data.full_index_meta import write_index_jsonl
+
+    n = write_index_jsonl(path, rows, "speech_translation__mslt_en_zh")
+    return n, path
+
+def build_mslt_zh_en():
+    """MSLT v1.1 Chinese Test → English (conversational Skype ST)."""
+    rows = []
+    for wav in sorted(MSLT_ZH_TEST.glob("*.T0.ch.wav")):
+        stem = wav.name.split(".T0.")[0]
+        t2 = _read_mslt_snt(MSLT_ZH_TEST / f"{stem}.T2.ch.snt")
+        t1 = _read_mslt_snt(MSLT_ZH_TEST / f"{stem}.T1.ch.snt")
+        t3 = _read_mslt_snt(MSLT_ZH_TEST / f"{stem}.T3.en.snt")
+        if not t3 or not (t2 or t1):
+            continue
+        rows.append(
+            {
+                "schema_version": "full-index/1.0",
+                "sample_id": f"mslt_{stem}",
+                "dataset": "mslt",
+                "benchmark": "mslt",
+                "capability": "speech_translation",
+                "protocol": "speech_translation",
+                "subset": "zh_en_test",
+                "split": "test",
+                "source_lang": "zh-CN",
+                "target_lang": "en",
+                "WavPath": str(wav.resolve()),
+                "question": "Translate the zh-CN speech into en. Output only the translation.",
+                "text": t3,
+                "answer": t3,
+                "source_index": str(MSLT_ZH_TEST),
+                "mslt_utt_id": stem,
+                "mslt_src_track": "T2" if t2 else "T1",
+            }
+        )
+    path = OUT / "speech_translation_mslt.jsonl"
+    from mesh_eval.data.full_index_meta import write_index_jsonl
+
+    n = write_index_jsonl(path, rows, "speech_translation__mslt")
+    return n, path
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {}
@@ -331,6 +432,10 @@ def main():
         summary[f"fleurs_{direction}"] = {"records": n, "output": str(path)}
     n, path = build_mmsu()
     summary["mmsu"] = {"records": n, "output": str(path)}
+    n, path = build_mslt_zh_en()
+    summary["mslt_zh_en"] = {"records": n, "output": str(path)}
+    n, path = build_mslt_en_zh()
+    summary["mslt_en_zh"] = {"records": n, "output": str(path)}
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

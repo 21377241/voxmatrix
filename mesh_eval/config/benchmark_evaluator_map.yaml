@@ -1548,6 +1548,34 @@ benchmarks:
     requirements:
     - speech-to-speech output every turn; official rubric judge on concatenated dialogue audio; no single-model ELO
     smoke_status: requires_generated_audio_and_offline_model
+  t4-dialogue-mtalk-text:
+    display_name: T4 Multi-turn Dialogue - MTalk-Bench (text-only SUT)
+    group: t4_capability_audit
+    registry_dataset: t4-mtalk-bench
+    task: agent
+    capability: multi_turn_dialogue
+    answer_type: text
+    language: en
+    scenario: home
+    condition:
+      acoustic: clean
+      spatial: near_field
+      speaker: single_speaker
+      device: phone_mic
+      interaction: multi_turn
+    metrics:
+    - rubric_score
+    evaluators:
+    - mesh-dialogue-mtalk-text-rubric
+    prompt: mesh-contextual-audio
+    use_bucket: diagnostic_evidence
+    data:
+      local_path: ${VOXMATRIX_MTALK_ROOT:-/mnt/afs/eval_data/benchmarks/MTalk-Bench}
+      split: test
+    requirements:
+    - text assistant replies only; same rubric IDs as official MTalk but transcript judge (not S2S audio)
+    - resolve via mesh_eval.evaluator.dialogue.resolve_dialogue_protocol(benchmark, answer_type=text)
+    smoke_status: requires_offline_model
   t4-dialogue-vocalbench:
     display_name: T4 Multi-turn Dialogue - VocalBench
     group: t4_capability_audit

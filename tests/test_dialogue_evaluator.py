@@ -18,6 +18,7 @@ from mesh_eval.evaluator.dialogue import (
     mtalk_criteria_ids,
     parse_correct_wrong,
     parse_mtbench_rating,
+    resolve_dialogue_protocol,
 )
 
 
@@ -238,3 +239,46 @@ def test_mtalk_rubric_scores_both_rubrics_on_concatenated_dialogue(tmp_path):
     assert forced["rubric_score"] == 0.0
     assert forced["judge_forced_close_general"] == 1
     assert forced["judge_forced_close_specific"] == 1
+
+
+def test_resolve_dialogue_protocol_text_vs_audio_sut():
+    assert resolve_dialogue_protocol("vocalbench") == "vocalbench_multi_round"
+    assert resolve_dialogue_protocol("vocalbench_zh", answer_type="text") == "vocalbench_multi_round"
+    assert resolve_dialogue_protocol("voicebench") == "voicebench_mtbench"
+    assert resolve_dialogue_protocol("mtalk_bench", answer_type="text") == "mtalk_text_rubric"
+    assert resolve_dialogue_protocol("mtalk_bench", answer_type="audio") == "mtalk_rubric"
+    with pytest.raises(ValueError):
+        resolve_dialogue_protocol("unknown_bench")
+
+
+def test_mtalk_text_rubric_scores_transcript_without_audio():
+    specific = (
+        "## Sample-Level Evaluation Criteria:\n- criteria_d_1: a\n- criteria_d_2: b\n\n"
+        '### Scoring Instructions\n```json\n{"criteria_d_1": 1, "criteria_d_2": 0}\n```'
+    )
+    general = "## Evaluation Criteria:\ncriteria_s_1: x\ncriteria_m_1: y\n\n### Scoring Instructions\n"
+
+    def reply(messages):
+        body = messages[0]["contents"][0]["value"]
+        assert "text-only SUT" in body
+        assert "User: hello" in body
+        assert "Assistant: hi there" in body
+        assert all(item.get("type") != "audio" for item in messages[0]["contents"])
+        ids = re.findall(r"Score exactly these criterion IDs: (.*)\.", body)[0]
+        return "<think>ok</think>" + json.dumps({key: 1 for key in ids.split(", ")})
+
+    judge = RecordingJudge(reply)
+    score = MultiTurnDialogueEvaluator("mtalk_text_rubric", judge=judge)(
+        "hi there",
+        {
+            "user_turns": ["hello", "follow up?"],
+            "rubric_general": general,
+            "rubric_specific": specific,
+        },
+    )
+    assert score["status"] == "evaluated"
+    assert score["judge_modality"] == "text"
+    assert score["rubric_general"] == 1.0
+    assert score["rubric_specific"] == 1.0
+    assert score["rubric_score"] == 1.0
+    assert "dialogue_audio" not in score

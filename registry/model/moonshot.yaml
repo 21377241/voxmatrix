@@ -13,6 +13,6 @@ kimiaudio-speech:
     model_path: /mnt/afs/models/Kimi-Audio-7B-Instruct
     audio_tokenizer_path: /mnt/afs/models/glm-4-voice-tokenizer
     speech: True
-    speech_output_dir: ${NATIVE_OUTPUT_DIR:-/mnt/afs/users/wangyl/VoxMatrix-clean/outputs/native_runs/unscoped}/tts/speech_wavs
+    speech_output_dir: ${NATIVE_OUTPUT_DIR:-/mnt/afs/wangyl/VoxMatrix-clean/outputs/native_runs/unscoped}/tts/speech_wavs
     env_path: envs/kimiaudio
     requirements_path: ""

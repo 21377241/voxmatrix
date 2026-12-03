@@ -52,6 +52,14 @@ class Qwen3OmniVLLMOmni(Qwen3Omni):
         if speech and temp == 0.0:
             temp = 0.6
 
+        # Optional runtime override for concurrent text judging (e.g. dialogue).
+        env_seqs = os.environ.get("QWEN3_OMNI_MAX_NUM_SEQS", "").strip()
+        if env_seqs:
+            try:
+                max_num_seqs = max(1, int(env_seqs))
+            except ValueError:
+                pass
+
         self.command_args = {
             "path": path,
             "speaker": speaker,

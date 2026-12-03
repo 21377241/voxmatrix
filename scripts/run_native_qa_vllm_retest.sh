@@ -2,7 +2,7 @@
 # GPU-node: Native QA smoke (vLLM-Omni thinker-only listen→text) then Thinking judge.
 # Verifies qwen3-omni-local / qwen3-omni-thinking on envs/vllm_omni.
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 # shellcheck disable=SC1091
 source "$HERE/env.sh"

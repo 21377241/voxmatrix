@@ -11,7 +11,7 @@
 #   EDGE_EVAL_S4_FILTER=          empty to use all s2 rows (no LLM KEEP filter)
 #   NATIVE_CONCURRENCY=8
 set -euo pipefail
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 HERE="$ROOT/suites/native"
 export VOXMATRIX_ROOT="$ROOT"
 export NATIVE_RUNS_ROOT="${NATIVE_RUNS_ROOT:-$ROOT/outputs/native_full}"

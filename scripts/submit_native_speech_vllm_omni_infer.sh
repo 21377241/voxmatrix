@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export VOXMATRIX_ROOT="$ROOT"
-JOB="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+JOB="${JOB_BIN:-/mnt/afs/wangyl/job}"
 GPUS="${GPUS:-2}"
 export NATIVE_OUTPUT_DIR="${NATIVE_OUTPUT_DIR:-$ROOT/outputs/native_runs/$(date +%Y%m%d_%H%M%S)_speech_infer_$$}"
 echo "[submit] run dir: $NATIVE_OUTPUT_DIR"

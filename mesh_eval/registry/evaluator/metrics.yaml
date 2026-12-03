@@ -99,6 +99,15 @@ mesh-dialogue-mtalk-rubric:
     strict_output_rules: true
     force_close_thinking_tokens: 512
 
+# Text-only SUT (Omni disable_talker / edge_eval). Same rubric IDs; not official S2S MTalk.
+mesh-dialogue-mtalk-text-rubric:
+  class: mesh_eval.evaluator.dialogue.MultiTurnDialogueEvaluator
+  args:
+    protocol: mtalk_text_rubric
+    model_name: qwen3-omni-thinking
+    strict_output_rules: true
+    force_close_thinking_tokens: 512
+
 mesh-ifeval:
   class: mesh_eval.evaluator.agent.IFEvalAdapter
   args: {}

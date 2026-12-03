@@ -1,10 +1,6 @@
 # Full/Native slot map
-# full       -> s0_views     (audio s0 + text s0)
-# full_s1    -> s1_views     (audio 16k + text s0)
-# full_s2    -> s2_views     (audio s0 + text s2)
-# full_s1_s2 -> s1_s2_views  (audio 16k + text s2)  << merged
-# full_legacy -> original mesh_eval indexes (audit)
-# Select: EDGE_EVAL_AUDIO_TRACK=s0|s1  EDGE_EVAL_TEXT_TRACK=s0|s2
+# full / full_s1 / full_s2 / full_s1_s2 / full_s3 (s3_qc_basic filtered)
+# Select tracks: EDGE_EVAL_AUDIO_TRACK + EDGE_EVAL_TEXT_TRACK; EDGE_EVAL_QC_STAGE=s3 to prefer full_s3
 # Backup: slot_map.before_edge_eval.yaml
 acoustic_scene__dcase2013_scenes:
   full: /mnt/afs/eval_data/edge_eval_data/acoustic_scene/dcase2013_scenes/s0_views/acoustic_scene/data.jsonl
@@ -108,6 +104,7 @@ asr__aishell_5:
   full_s3: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s3_qc_basic/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 10846
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/aishell_5/s5_cleaned_views/asr/data.jsonl
 asr__common_voice:
   full: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s0_views/asr/data.jsonl
   full_legacy: mesh_eval/data/full/asr/asr_common_voice.jsonl
@@ -127,6 +124,7 @@ asr__common_voice:
   full_s3: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s3_qc_basic/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 15831
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/common_voice/s5_cleaned_views/asr/data.jsonl
 asr__librispeech:
   full: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s0_views/asr/data.jsonl
   full_legacy: mesh_eval/data/full/asr/asr_librispeech.jsonl
@@ -146,6 +144,7 @@ asr__librispeech:
   full_s3: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s3_qc_basic/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 1231
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/librispeech/s5_cleaned_views/asr/data.jsonl
 asr__magicdata_ramc:
   full: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s0_views/asr/data.jsonl
   full_legacy: mesh_eval/data/full/asr/asr_magicdata_ramc.jsonl
@@ -165,6 +164,7 @@ asr__magicdata_ramc:
   full_s3: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s3_qc_basic/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 14004
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/magicdata_ramc/s5_cleaned_views/asr/data.jsonl
 asr__sbcsae:
   full: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s0_views/asr/data.jsonl
   full_legacy: mesh_eval/data/full/asr/asr_sbcsae.jsonl
@@ -183,6 +183,8 @@ asr__sbcsae:
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s1_s2_views/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 7140
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s5_cleaned_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/sbcsae/s3_qc_basic/asr/data.jsonl
 asr__wenetspeech:
   full: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s0_views/asr/data.jsonl
   full_legacy: mesh_eval/data/full/asr/asr_wenetspeech_test_meeting.jsonl
@@ -201,6 +203,8 @@ asr__wenetspeech:
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s1_s2_views/asr/data.jsonl
   full_s2_s4keep: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s2_s4keep_views/asr/data.jsonl
   s4_keep_rows: 7268
+  full_s5_cleaned: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s5_cleaned_views/asr/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/asr/wenetspeech/s3_qc_basic/asr/data.jsonl
 audio_caption__audiocaps:
   full: /mnt/afs/eval_data/edge_eval_data/audio_caption/audiocaps/s0_views/audio_caption/data.jsonl
   full_legacy: mesh_eval/data/full/audio_caption/audio_caption_audiocaps.jsonl
@@ -441,6 +445,7 @@ multi_turn_dialogue__audioagentbench_suite:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s1_s2_views/multi_turn_dialogue/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/audio_agent_bench/s3_qc_basic/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__mtalk_bench:
   full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s0_views/multi_turn_dialogue/data.jsonl
   full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_mtalk_bench.jsonl
@@ -456,6 +461,7 @@ multi_turn_dialogue__mtalk_bench:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s1_s2_views/multi_turn_dialogue/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/mtalk_bench/s3_qc_basic/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__vocalbench:
   full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s0_views/multi_turn_dialogue/data.jsonl
   full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench.jsonl
@@ -471,6 +477,7 @@ multi_turn_dialogue__vocalbench:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s1_s2_views/multi_turn_dialogue/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench/s3_qc_basic/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__vocalbench_zh:
   full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s0_views/multi_turn_dialogue/data.jsonl
   full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_vocalbench_zh.jsonl
@@ -486,6 +493,7 @@ multi_turn_dialogue__vocalbench_zh:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s1_s2_views/multi_turn_dialogue/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/vocalbench_zh/s3_qc_basic/multi_turn_dialogue/data.jsonl
 multi_turn_dialogue__voicebench:
   full: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s0_views/multi_turn_dialogue/data.jsonl
   full_legacy: mesh_eval/data/full/multi_turn_dialogue/multi_turn_dialogue_voicebench.jsonl
@@ -501,6 +509,7 @@ multi_turn_dialogue__voicebench:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s1_s2_views/multi_turn_dialogue/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/multi_turn_dialogue/voicebench/s3_qc_basic/multi_turn_dialogue/data.jsonl
 paralinguistic_recognition__mmsu:
   full: /mnt/afs/eval_data/edge_eval_data/paralinguistic_recognition/mmsu/s0_views/paralinguistic_recognition/data.jsonl
   full_legacy: mesh_eval/data/full/paralinguistic_recognition/paralinguistic_recognition_mmsu.jsonl
@@ -801,6 +810,7 @@ speech_translation__covost2:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2/s3_qc_basic/speech_translation/data.jsonl
 speech_translation__covost2_en_zh:
   full: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s0_views/speech_translation/data.jsonl
   full_legacy: mesh_eval/data/full/speech_translation/speech_translation_covost2_en_zh.jsonl
@@ -816,6 +826,7 @@ speech_translation__covost2_en_zh:
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s1_s2_views/speech_translation/data.jsonl
   edge_eval_dataset: speech_translation/covost2_en_zh
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/covost2_en_zh/s3_qc_basic/speech_translation/data.jsonl
 speech_translation__must_c:
   full: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s0_views/speech_translation/data.jsonl
   full_legacy: mesh_eval/data/full/speech_translation/speech_translation_must_c.jsonl
@@ -831,6 +842,7 @@ speech_translation__must_c:
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s1_s2_views/speech_translation/data.jsonl
   edge_eval_dataset: speech_translation/must_c
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/must_c/s3_qc_basic/speech_translation/data.jsonl
 speech_translation__mmsu:
   full: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s0_views/speech_translation/data.jsonl
   full_legacy: mesh_eval/data/full/speech_translation/speech_translation_mmsu.jsonl
@@ -846,6 +858,7 @@ speech_translation__mmsu:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/mmsu/s3_qc_basic/speech_translation/data.jsonl
 spoken_slu__fluent_speech_commands:
   full: /mnt/afs/eval_data/edge_eval_data/spoken_slu/fluent_speech_commands/s0_views/spoken_slu/data.jsonl
   full_legacy: mesh_eval/data/full/spoken_slu/spoken_slu_fluent_speech_commands.jsonl
@@ -906,6 +919,7 @@ speech_translation__gigast:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/gigast/s3_qc_basic/speech_translation/data.jsonl
 speech_translation__fleurs_en_zh:
   full: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s0_views/speech_translation/data.jsonl
   full_legacy: mesh_eval/data/full/speech_translation/speech_translation_fleurs_en_zh.jsonl
@@ -921,6 +935,7 @@ speech_translation__fleurs_en_zh:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_en_zh/s3_qc_basic/speech_translation/data.jsonl
 speech_translation__fleurs_zh_en:
   full: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s0_views/speech_translation/data.jsonl
   full_legacy: mesh_eval/data/full/speech_translation/speech_translation_fleurs_zh_en.jsonl
@@ -936,3 +951,52 @@ speech_translation__fleurs_zh_en:
   - s0
   - s2
   full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/fleurs_zh_en/s3_qc_basic/speech_translation/data.jsonl
+speech_translation__mslt:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_mslt.jsonl
+  full_rows: 1125
+  native: mesh_eval/data/native/speech_translation_mslt.jsonl
+  edge_eval_dataset: speech_translation/mslt
+  audio_tracks:
+  - s0
+  - s1
+  text_tracks:
+  - s0
+  - s2
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s1_views/speech_translation/data.jsonl
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s2_views/speech_translation/data.jsonl
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt/s3_qc_basic/speech_translation/data.jsonl
+speech_translation__mslt_en_zh:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt_en_zh/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_mslt_en_zh.jsonl
+  full_rows: 2112
+  native: mesh_eval/data/native/speech_translation_mslt_en_zh.jsonl
+  edge_eval_dataset: speech_translation/mslt_en_zh
+  audio_tracks:
+  - s0
+  - s1
+  text_tracks:
+  - s0
+  - s2
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt_en_zh/s1_views/speech_translation/data.jsonl
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt_en_zh/s2_views/speech_translation/data.jsonl
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt_en_zh/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/mslt_en_zh/s3_qc_basic/speech_translation/data.jsonl
+speech_translation__zh_asr_zhen_synth:
+  full: /mnt/afs/eval_data/edge_eval_data/speech_translation/zh_asr_zhen_synth/s0_views/speech_translation/data.jsonl
+  full_legacy: mesh_eval/data/full/speech_translation/speech_translation_zh_asr_zhen_synth.jsonl
+  full_rows: 2488
+  native: mesh_eval/data/native/speech_translation_zh_asr_zhen_synth.jsonl
+  edge_eval_dataset: speech_translation/zh_asr_zhen_synth
+  audio_tracks:
+  - s0
+  - s1
+  text_tracks:
+  - s0
+  - s2
+  full_s1: /mnt/afs/eval_data/edge_eval_data/speech_translation/zh_asr_zhen_synth/s1_views/speech_translation/data.jsonl
+  full_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/zh_asr_zhen_synth/s2_views/speech_translation/data.jsonl
+  full_s1_s2: /mnt/afs/eval_data/edge_eval_data/speech_translation/zh_asr_zhen_synth/s1_s2_views/speech_translation/data.jsonl
+  full_s3: /mnt/afs/eval_data/edge_eval_data/speech_translation/zh_asr_zhen_synth/s3_qc_basic/speech_translation/data.jsonl

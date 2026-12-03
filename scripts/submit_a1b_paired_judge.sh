@@ -2,8 +2,8 @@
 # Submit A1/B formal paired judge (+ undertest fill) to the cluster.
 set -euo pipefail
 
-VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix}"
-JOB_BIN="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+VOXMATRIX_ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix}"
+JOB_BIN="${JOB_BIN:-/mnt/afs/wangyl/job}"
 GPUS="${SCO_GPU_NUMS:-${GPUS:-2}}"
 NAME="${JOB_NAME:-a1b-thinking-$(date +%Y%m%d_%H%M%S)}"
 RUN_SCRIPT="${VOXMATRIX_ROOT}/scripts/run_a1b_paired_judge_gpu.sh"

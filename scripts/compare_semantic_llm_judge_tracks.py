@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 DEFAULT_OUT = Path("/tmp/semantic_judge_track_compare.json")
 DEFAULT_PACK = ROOT / "scripts" / "data" / "semantic_judge_compare_pack.jsonl"
 DEFAULT_ASR_CACHE = Path("/tmp/semantic_judge_asr_cache")
-DELIVER_MD = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_三路Judge对比报告.md")
+DELIVER_MD = Path("/mnt/afs/wangyl/8p31/交付/开放语义_三路Judge对比报告.md")
 DEFAULT_JUDGE = "qwen3-omni-thinking"
 
 
@@ -69,9 +69,9 @@ def _ref_text(value: Any) -> str:
 
 def _pack_sources() -> List[Dict[str, Any]]:
     """All known smoke sources with WavPath+pred (best-effort 9-cell fill)."""
-    r8 = Path("/mnt/afs/users/wangyl/8p31/runs")
-    st = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_st_all")
-    cs = Path("/mnt/afs/users/wangyl/VoxMatrix/smoke_cs_all")
+    r8 = Path("/mnt/afs/wangyl/8p31/runs")
+    st = Path("/mnt/afs/wangyl/VoxMatrix/smoke_st_all")
+    cs = Path("/mnt/afs/wangyl/VoxMatrix/smoke_cs_all")
     return [
         {
             "capability": "qa",
@@ -493,11 +493,11 @@ def write_markdown(
     """
     out_path = Path(out_path)
     lock_token = "A1B_REPORT_LOCK"
-    formal = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B音频增益实验报告.md")
+    formal = Path("/mnt/afs/wangyl/8p31/交付/开放语义_A1B音频增益实验报告.md")
     if out_path.resolve() == formal.resolve() or (
         out_path.is_file() and lock_token in out_path.read_text(encoding="utf-8", errors="ignore")
     ):
-        alt = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md")
+        alt = Path("/mnt/afs/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md")
         print(
             f"[a1b] refuse overwrite locked report {out_path}; writing auto draft -> {alt}",
             file=sys.stderr,

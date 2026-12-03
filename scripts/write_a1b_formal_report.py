@@ -23,23 +23,23 @@ def main() -> int:
         "--json",
         type=Path,
         default=Path(
-            "/mnt/afs/users/wangyl/VoxMatrix/output/a1b_paired_judge/semantic_judge_a1b_full.json"
+            "/mnt/afs/wangyl/VoxMatrix/output/a1b_paired_judge/semantic_judge_a1b_full.json"
         ),
     )
     parser.add_argument(
         "--report",
         type=Path,
-        default=Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md"),
+        default=Path("/mnt/afs/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md"),
         help="Machine JSON-style draft only. Formal case-study report is locked.",
     )
     args = parser.parse_args()
     lock_token = "A1B_REPORT_LOCK"
-    formal = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B音频增益实验报告.md")
+    formal = Path("/mnt/afs/wangyl/8p31/交付/开放语义_A1B音频增益实验报告.md")
     if args.report.resolve() == formal.resolve() or (
         args.report.is_file()
         and lock_token in args.report.read_text(encoding="utf-8", errors="ignore")
     ):
-        alt = Path("/mnt/afs/users/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md")
+        alt = Path("/mnt/afs/wangyl/8p31/交付/开放语义_A1B成对Judge自动稿.md")
         print(f"refuse overwrite locked report {args.report}; writing {alt}")
         args.report = alt
     if not args.json.is_file():

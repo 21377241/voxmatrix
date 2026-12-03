@@ -5,11 +5,11 @@ set -euo pipefail
 #   2) release GPU memory
 #   3) shard Omni Thinking across visible GPUs
 echo "[judge-job] start $(date -Is) host=$(hostname) pid=$$"
-ROOT="${VOXMATRIX_ROOT:-/mnt/afs/users/wangyl/VoxMatrix-clean}"
+ROOT="${VOXMATRIX_ROOT:-/mnt/afs/wangyl/VoxMatrix-clean}"
 cd "$ROOT"
 echo "[judge-job] ROOT=$ROOT"
 source suites/native/env.sh
-export PATH="/mnt/afs/conda/envs/audioeval/bin:/mnt/afs/users/wangyl/bin:${PATH}"
+export PATH="/mnt/afs/conda/envs/audioeval/bin:/mnt/afs/wangyl/bin:${PATH}"
 export PYTHONUNBUFFERED=1
 export QWEN3_OMNI_DEBUG_STAGE="${QWEN3_OMNI_DEBUG_STAGE:-1}"
 echo "[judge-job] python=$VOXMATRIX_PYTHON"

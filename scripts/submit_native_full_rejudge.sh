@@ -5,7 +5,7 @@
 #   REJUDGE_LIMIT=20 ...   (smoke check on the first 20 rows)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-JOB="${JOB_BIN:-/mnt/afs/users/wangyl/job}"
+JOB="${JOB_BIN:-/mnt/afs/wangyl/job}"
 SRC="$(cd "${1:?finished full run directory}" && pwd)"
 shift
 NAME="${RUN_NAME:-$(basename "$SRC" | sed -E 's/_[0-9]{8}_[0-9]{6}$//')_rejudge}"

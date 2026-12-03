@@ -48,11 +48,11 @@ if str(REPO_ROOT) not in sys.path:
 
 
 MANIFEST_PATH = Path(
-    "/mnt/afs/users/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/"
+    "/mnt/afs/wangyl/benchmark_annotation_audit/native_v2_pipeline/outputs/"
     "benchmark_subset_manifest.jsonl"
 )
 QWEN_CHECKPOINT = Path("/mnt/afs/models/Qwen3-Omni-30B-A3B-Instruct")
-QWEN_ENV = Path("/mnt/afs/users/wangyl/VoxMatrix/envs/qwen3-omni")
+QWEN_ENV = Path("/mnt/afs/wangyl/VoxMatrix/envs/qwen3-omni")
 
 ROOTS = {
     "fsc": Path("/mnt/afs/eval_data/04_dialogue_slu/fluent_speech_commands_dataset"),

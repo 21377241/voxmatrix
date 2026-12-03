@@ -8,3 +8,6 @@
 - 场景任务指标对照：[`场景任务指标对照表.md`](场景任务指标对照表.md)
 - 各 capability 的 `Capability_*_检验记录.md`
 - 交叉抽查：[`丙看甲_交叉抽查记录.md`](丙看甲_交叉抽查记录.md)
+- 评测归属约定：[`eval_ownership.md`](eval_ownership.md)（主仓 VoxMatrix；pipeline 只处理数据）
+- s5 × Omni 一键评测入口：[`s5_omni_oneclick.md`](s5_omni_oneclick.md)
+- 多轮对话文本 SUT 口径：[`multi_turn_dialogue_text_only_judge.md`](multi_turn_dialogue_text_only_judge.md)

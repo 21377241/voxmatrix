@@ -19,7 +19,7 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"
 export UV_LINK_MODE="${UV_LINK_MODE:-copy}"
 PY=/mnt/afs/conda/envs/audioeval/bin/python
 LOCAL_BUILD_ROOT="${LOCAL_BUILD_ROOT:-/tmp/voxmatrix-envs}"
-FLASH_ATTN_WHEEL="${FLASH_ATTN_WHEEL:-/mnt/afs/users/wangyl/vocal_bench/vendor/wheels/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl}"
+FLASH_ATTN_WHEEL="${FLASH_ATTN_WHEEL:-/mnt/afs/wangyl/vocal_bench/vendor/wheels/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl}"
 
 NAME="${1:-}"
 case "$NAME" in

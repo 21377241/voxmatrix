@@ -16,7 +16,7 @@ step-audio-2-mini-speech:
     speech: true
     # Greedy speech replies may never emit EOT; 2048 tokens caps them near 65 s of audio.
     max_new_tokens: 2048
-    speech_output_dir: ${NATIVE_OUTPUT_DIR:-/mnt/afs/users/wangyl/VoxMatrix-clean/outputs/native_runs/unscoped}/tts/speech_wavs
+    speech_output_dir: ${NATIVE_OUTPUT_DIR:-/mnt/afs/wangyl/VoxMatrix-clean/outputs/native_runs/unscoped}/tts/speech_wavs
     env_path: /mnt/afs/conda/envs/stepaudio2
     requirements_path: ""
 
